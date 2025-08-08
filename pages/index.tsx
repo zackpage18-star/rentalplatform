@@ -225,14 +225,14 @@ const Home: NextPage = () => {
             </motion.div>
 
             {/* Free-flowing feature layout */}
-            <div className="relative min-h-[600px]">
+            <div className="relative min-h-[500px]">
               {/* Premium Decor - Top Left */}
               <motion.div
                 variants={itemVariants}
                 initial="hidden"
                 animate={featuresInView ? "visible" : "hidden"}
                 transition={{ delay: 0.2 }}
-                className="absolute top-0 left-0 md:left-[10%] w-80 max-w-full"
+                className="absolute top-0 left-0 md:left-[8%] w-80 max-w-full"
               >
                 <div className="bg-gradient-to-br from-cream-100 to-sage-50 p-8 rounded-3xl shadow-lg hover:shadow-xl transition-all duration-500 border border-sage-100 transform rotate-[-2deg] hover:rotate-0">
                   <div className="flex items-center mb-6">
@@ -245,32 +245,13 @@ const Home: NextPage = () => {
                 </div>
               </motion.div>
 
-              {/* Personal Touch - Center Right */}
-              <motion.div
-                variants={itemVariants}
-                initial="hidden"
-                animate={featuresInView ? "visible" : "hidden"}
-                transition={{ delay: 0.4 }}
-                className="absolute top-[25%] right-0 md:right-[5%] w-80 max-w-full"
-              >
-                <div className="bg-gradient-to-br from-blush-50 to-cream-100 p-8 rounded-3xl shadow-lg hover:shadow-xl transition-all duration-500 border border-blush-100 transform rotate-[3deg] hover:rotate-0">
-                  <div className="flex items-center mb-6">
-                    <div className="w-16 h-16 bg-gradient-to-r from-blush-500 to-sage-400 text-cream-50 rounded-2xl flex items-center justify-center mr-4 float" style={{animationDelay: '1s'}}>
-                      <HeartIcon className="h-8 w-8" />
-                    </div>
-                    <h3 className="text-2xl font-semibold text-dusty-800 elegant-text">Personal Touch</h3>
-                  </div>
-                  <p className="text-dusty-600 font-light leading-relaxed">Every event is unique. We work closely with you to bring your vision to life.</p>
-                </div>
-              </motion.div>
-
-              {/* Quality Service - Bottom Center */}
+              {/* Quality Service - Bottom Left, under Premium Decor */}
               <motion.div
                 variants={itemVariants}
                 initial="hidden"
                 animate={featuresInView ? "visible" : "hidden"}
                 transition={{ delay: 0.6 }}
-                className="absolute bottom-0 left-1/2 transform -translate-x-1/2 w-80 max-w-full"
+                className="absolute top-[60%] left-0 md:left-[8%] w-80 max-w-full"
               >
                 <div className="bg-gradient-to-br from-dusty-50 to-sage-50 p-8 rounded-3xl shadow-lg hover:shadow-xl transition-all duration-500 border border-dusty-100 transform rotate-[-1deg] hover:rotate-0">
                   <div className="flex items-center mb-6">
@@ -283,16 +264,35 @@ const Home: NextPage = () => {
                 </div>
               </motion.div>
 
+              {/* Personal Touch - Center Right */}
+              <motion.div
+                variants={itemVariants}
+                initial="hidden"
+                animate={featuresInView ? "visible" : "hidden"}
+                transition={{ delay: 0.4 }}
+                className="absolute top-[30%] right-0 md:right-[5%] w-80 max-w-full"
+              >
+                <div className="bg-gradient-to-br from-blush-50 to-cream-100 p-8 rounded-3xl shadow-lg hover:shadow-xl transition-all duration-500 border border-blush-100 transform rotate-[3deg] hover:rotate-0">
+                  <div className="flex items-center mb-6">
+                    <div className="w-16 h-16 bg-gradient-to-r from-blush-500 to-sage-400 text-cream-50 rounded-2xl flex items-center justify-center mr-4 float" style={{animationDelay: '1s'}}>
+                      <HeartIcon className="h-8 w-8" />
+                    </div>
+                    <h3 className="text-2xl font-semibold text-dusty-800 elegant-text">Personal Touch</h3>
+                  </div>
+                  <p className="text-dusty-600 font-light leading-relaxed">Every event is unique. We work closely with you to bring your vision to life.</p>
+                </div>
+              </motion.div>
+
               {/* Decorative flowing elements */}
-              <div className="absolute top-[15%] left-[35%] w-24 h-24 bg-gradient-to-br from-sage-200/40 to-blush-200/40 organic-blob sway" style={{animationDelay: '0.5s'}}></div>
-              <div className="absolute bottom-[35%] right-[25%] w-16 h-16 bg-gradient-to-br from-dusty-200/40 to-cream-200/40 organic-blob float" style={{animationDelay: '1.5s'}}></div>
-              <div className="absolute top-[45%] left-[15%] w-20 h-20 bg-gradient-to-br from-blush-200/30 to-sage-200/30 organic-blob sway" style={{animationDelay: '2.5s'}}></div>
+              <div className="absolute top-[15%] left-[45%] w-24 h-24 bg-gradient-to-br from-sage-200/40 to-blush-200/40 organic-blob sway" style={{animationDelay: '0.5s'}}></div>
+              <div className="absolute bottom-[25%] right-[25%] w-16 h-16 bg-gradient-to-br from-dusty-200/40 to-cream-200/40 organic-blob float" style={{animationDelay: '1.5s'}}></div>
+              <div className="absolute top-[45%] left-[25%] w-20 h-20 bg-gradient-to-br from-blush-200/30 to-sage-200/30 organic-blob sway" style={{animationDelay: '2.5s'}}></div>
             </div>
           </div>
         </section>
 
         {/* Testimonials Section */}
-        <section ref={testimonialsRef} className="py-20 bg-gradient-to-br from-sage-100 to-blush-50 relative">
+        <section ref={testimonialsRef} className="py-16 bg-gradient-to-br from-sage-100 to-blush-50 relative">
           <div className="absolute top-10 left-10 w-40 h-40 bg-gradient-to-br from-dusty-200/20 to-sage-200/20 organic-blob float"></div>
           <div className="absolute bottom-10 right-10 w-32 h-32 bg-gradient-to-br from-blush-200/30 to-cream-200/30 organic-blob sway" style={{animationDelay: '3s'}}></div>
           
