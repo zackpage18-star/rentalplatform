@@ -1,3 +1,4 @@
+
 import type { NextPage } from 'next'
 import Head from 'next/head'
 import { motion } from 'framer-motion'
@@ -13,6 +14,11 @@ const About: NextPage = () => {
   })
 
   const [storyRef, storyInView] = useInView({
+    threshold: 0.1,
+    triggerOnce: true
+  })
+
+  const [ownerRef, ownerInView] = useInView({
     threshold: 0.1,
     triggerOnce: true
   })
@@ -69,7 +75,7 @@ const About: NextPage = () => {
   ]
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-purple-50 via-pink-50 to-indigo-50">
+    <div className="min-h-screen bg-gradient-to-br from-cream-50 via-sage-50 to-dusty-50">
       <Head>
         <title>About Us - {siteConfig.name}</title>
         <meta name="description" content="Learn about Tathastu Event Design & Decor and our passion for creating unforgettable events in Langford, BC." />
@@ -81,7 +87,10 @@ const About: NextPage = () => {
       <main>
         {/* Hero Section */}
         <section ref={heroRef} className="relative py-24 pt-32 overflow-hidden">
-          <div className="absolute inset-0 bg-gradient-to-br from-purple-600/10 via-pink-600/10 to-indigo-600/10"></div>
+          <div className="absolute inset-0 bg-gradient-to-br from-sage-600/10 via-blush-600/8 to-dusty-600/10"></div>
+          <div className="absolute top-20 right-10 w-48 h-48 bg-gradient-to-br from-sage-200/30 to-cream-200/30 organic-blob sway"></div>
+          <div className="absolute bottom-32 left-10 w-32 h-32 bg-gradient-to-br from-blush-200/20 to-dusty-200/30 organic-blob float" style={{animationDelay: '2s'}}></div>
+          
           <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
             <motion.div
               variants={containerVariants}
@@ -90,15 +99,15 @@ const About: NextPage = () => {
             >
               <motion.h1
                 variants={itemVariants}
-                className="text-5xl md:text-6xl font-bold mb-6 gradient-text"
+                className="text-5xl md:text-6xl font-bold mb-6 gradient-text elegant-text"
               >
                 Our Story
               </motion.h1>
               <motion.p
                 variants={itemVariants}
-                className="text-xl md:text-2xl text-gray-700 mb-8 max-w-3xl mx-auto"
+                className="text-xl md:text-2xl text-dusty-700 mb-8 max-w-3xl mx-auto font-light"
               >
-                Crafting beautiful moments and unforgettable experiences
+                Crafting timeless moments and unforgettable experiences
                 in Langford and throughout Vancouver Island.
               </motion.p>
             </motion.div>
@@ -106,8 +115,9 @@ const About: NextPage = () => {
         </section>
 
         {/* Story Section */}
-        <section ref={storyRef} className="py-16 bg-white">
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <section ref={storyRef} className="py-16 bg-cream-50 relative">
+          <div className="absolute inset-0 leaf-pattern"></div>
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
             <div className="grid md:grid-cols-2 gap-12 items-center">
               <motion.div
                 variants={containerVariants}
@@ -116,13 +126,13 @@ const About: NextPage = () => {
               >
                 <motion.h2
                   variants={itemVariants}
-                  className="text-4xl font-bold text-gray-900 mb-6"
+                  className="text-4xl font-bold text-dusty-800 mb-6 elegant-text"
                 >
                   Welcome to Tathastu Event Design & Decor
                 </motion.h2>
                 <motion.p
                   variants={itemVariants}
-                  className="text-lg text-gray-600 mb-6"
+                  className="text-lg text-dusty-600 mb-6 font-light leading-relaxed"
                 >
                   Founded with a vision to transform ordinary spaces into extraordinary experiences, 
                   Tathastu Event Design & Decor has been serving the beautiful communities of Langford, 
@@ -130,7 +140,7 @@ const About: NextPage = () => {
                 </motion.p>
                 <motion.p
                   variants={itemVariants}
-                  className="text-lg text-gray-600 mb-6"
+                  className="text-lg text-dusty-600 mb-6 font-light leading-relaxed"
                 >
                   Our name "Tathastu" comes from Sanskrit, meaning "so be it" or "may it be so" – 
                   reflecting our commitment to making your event dreams come true. We believe that 
@@ -138,7 +148,7 @@ const About: NextPage = () => {
                 </motion.p>
                 <motion.p
                   variants={itemVariants}
-                  className="text-lg text-gray-600"
+                  className="text-lg text-dusty-600 font-light leading-relaxed"
                 >
                   From intimate gatherings to grand celebrations, we bring creativity, quality, 
                   and exceptional service to every event we touch.
@@ -150,17 +160,80 @@ const About: NextPage = () => {
                 animate={storyInView ? "visible" : "hidden"}
                 className="relative"
               >
-                <div className="aspect-square bg-gradient-to-br from-purple-200 to-pink-200 rounded-2xl flex items-center justify-center">
-                  <SparklesIcon className="h-24 w-24 text-purple-600" />
+                <div className="aspect-square bg-gradient-to-br from-sage-200 to-blush-200 rounded-3xl flex items-center justify-center relative overflow-hidden">
+                  <div className="absolute inset-0 bg-gradient-to-br from-sage-300/30 to-dusty-300/30"></div>
+                  <SparklesIcon className="h-24 w-24 text-sage-600 relative z-10" />
+                  <div className="absolute top-1/4 right-1/4 w-20 h-20 bg-cream-200/40 organic-blob sway"></div>
                 </div>
               </motion.div>
             </div>
           </div>
         </section>
 
+        {/* Owner Section */}
+        <section ref={ownerRef} className="py-16 bg-gradient-to-br from-sage-100 to-blush-50 relative">
+          <div className="absolute top-10 left-10 w-40 h-40 bg-gradient-to-br from-dusty-200/20 to-sage-200/20 organic-blob float"></div>
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div className="grid md:grid-cols-2 gap-12 items-center">
+              <motion.div
+                variants={itemVariants}
+                initial="hidden"
+                animate={ownerInView ? "visible" : "hidden"}
+                className="relative order-2 md:order-1"
+              >
+                <div className="aspect-square bg-gradient-to-br from-blush-200 to-sage-200 rounded-3xl flex items-center justify-center relative overflow-hidden">
+                  <div className="absolute inset-0 bg-gradient-to-br from-dusty-300/30 to-sage-300/30"></div>
+                  <div className="w-32 h-32 bg-gradient-to-br from-sage-400 to-dusty-400 rounded-full flex items-center justify-center relative z-10">
+                    <HeartIcon className="h-16 w-16 text-cream-50" />
+                  </div>
+                  <div className="absolute bottom-1/4 left-1/4 w-16 h-16 bg-blush-200/40 organic-blob sway" style={{animationDelay: '1s'}}></div>
+                </div>
+              </motion.div>
+              <motion.div
+                variants={containerVariants}
+                initial="hidden"
+                animate={ownerInView ? "visible" : "hidden"}
+                className="order-1 md:order-2"
+              >
+                <motion.h2
+                  variants={itemVariants}
+                  className="text-4xl font-bold text-dusty-800 mb-6 elegant-text"
+                >
+                  Meet Nav Kaur
+                </motion.h2>
+                <motion.p
+                  variants={itemVariants}
+                  className="text-lg text-sage-600 mb-4 font-medium"
+                >
+                  Designer/Owner (She/Her)
+                </motion.p>
+                <motion.p
+                  variants={itemVariants}
+                  className="text-lg text-dusty-600 mb-6 font-light leading-relaxed"
+                >
+                  Nav's passion for creating beautiful, meaningful celebrations stems from her belief 
+                  that every love story deserves to be told through thoughtful design and exquisite detail. 
+                  With years of experience in event design, she brings both artistic vision and practical 
+                  expertise to every project.
+                </motion.p>
+                <motion.p
+                  variants={itemVariants}
+                  className="text-lg text-dusty-600 font-light leading-relaxed"
+                >
+                  Her approach combines traditional elegance with contemporary flair, ensuring that 
+                  each event reflects the unique personality and dreams of her clients. Nav's dedication 
+                  to perfection and genuine care for her clients' special moments is what makes Tathastu 
+                  a trusted name in wedding and event design.
+                </motion.p>
+              </motion.div>
+            </div>
+          </div>
+        </section>
+
         {/* Values Section */}
-        <section ref={valuesRef} className="py-16 bg-gradient-to-r from-purple-100 to-pink-100">
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <section ref={valuesRef} className="py-16 bg-cream-50 relative">
+          <div className="absolute inset-0 leaf-pattern"></div>
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
             <motion.div
               variants={containerVariants}
               initial="hidden"
@@ -169,13 +242,13 @@ const About: NextPage = () => {
             >
               <motion.h2
                 variants={itemVariants}
-                className="text-4xl md:text-5xl font-bold text-gray-900 mb-4"
+                className="text-4xl md:text-5xl font-bold text-dusty-800 mb-4 elegant-text"
               >
                 Our Values
               </motion.h2>
               <motion.p
                 variants={itemVariants}
-                className="text-xl text-gray-600 max-w-2xl mx-auto"
+                className="text-xl text-dusty-600 max-w-2xl mx-auto font-light"
               >
                 The principles that guide everything we do
               </motion.p>
@@ -189,13 +262,13 @@ const About: NextPage = () => {
                   initial="hidden"
                   animate={valuesInView ? "visible" : "hidden"}
                   transition={{ delay: index * 0.2 }}
-                  className="text-center p-6 bg-white rounded-2xl shadow-lg hover:shadow-xl transition-all duration-300"
+                  className="text-center p-6 bg-gradient-to-br from-cream-100 to-sage-50 rounded-3xl shadow-lg hover:shadow-xl transition-all duration-500 border border-sage-100"
                 >
-                  <div className="inline-flex items-center justify-center w-16 h-16 bg-gradient-to-r from-purple-600 to-pink-600 text-white rounded-full mb-6">
+                  <div className="inline-flex items-center justify-center w-16 h-16 bg-gradient-to-r from-sage-500 to-dusty-400 text-cream-50 rounded-full mb-6 sway" style={{animationDelay: `${index * 0.5}s`}}>
                     {value.icon}
                   </div>
-                  <h3 className="text-xl font-bold text-gray-900 mb-4">{value.title}</h3>
-                  <p className="text-gray-600">{value.description}</p>
+                  <h3 className="text-xl font-semibold text-dusty-800 mb-4 elegant-text">{value.title}</h3>
+                  <p className="text-dusty-600 font-light leading-relaxed">{value.description}</p>
                 </motion.div>
               ))}
             </div>
@@ -203,46 +276,51 @@ const About: NextPage = () => {
         </section>
 
         {/* Service Area Section */}
-        <section className="py-16 bg-white">
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+        <section className="py-16 bg-gradient-to-br from-sage-100 to-blush-50 relative">
+          <div className="absolute bottom-10 right-10 w-32 h-32 bg-gradient-to-br from-blush-200/30 to-cream-200/30 organic-blob sway" style={{animationDelay: '3s'}}></div>
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center relative z-10">
             <motion.div
               initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.8 }}
             >
-              <h2 className="text-4xl font-bold text-gray-900 mb-6">
+              <h2 className="text-4xl font-bold text-dusty-800 mb-6 elegant-text">
                 Serving Vancouver Island
               </h2>
-              <p className="text-xl text-gray-600 mb-8 max-w-3xl mx-auto">
+              <p className="text-xl text-dusty-600 mb-8 max-w-3xl mx-auto font-light leading-relaxed">
                 Based in Langford, BC, we proudly serve the entire Vancouver Island region, 
                 bringing our expertise and beautiful decorations to communities throughout 
                 {siteConfig.business.serviceArea}.
               </p>
-              <div className="bg-gradient-to-r from-purple-600 to-pink-600 text-white px-8 py-4 rounded-full inline-block">
-                <span className="font-semibold">Service Area: {siteConfig.business.serviceArea}</span>
+              <div className="bg-gradient-to-r from-sage-600 to-dusty-500 text-cream-50 px-8 py-4 rounded-full inline-block shadow-lg">
+                <span className="font-medium elegant-text">Service Area: {siteConfig.business.serviceArea}</span>
               </div>
             </motion.div>
           </div>
         </section>
 
         {/* CTA Section */}
-        <section className="py-16 bg-gradient-to-r from-purple-600 to-pink-600 text-white">
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+        <section className="py-16 bg-gradient-to-r from-sage-600 via-dusty-500 to-blush-500 text-cream-50 relative overflow-hidden">
+          <div className="absolute inset-0 bg-gradient-to-br from-sage-800/20 to-dusty-800/20"></div>
+          <div className="absolute top-1/4 right-1/4 w-64 h-64 bg-cream-200/10 organic-blob sway"></div>
+          <div className="absolute bottom-1/4 left-1/4 w-48 h-48 bg-sage-200/10 organic-blob float" style={{animationDelay: '2s'}}></div>
+          
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center relative z-10">
             <motion.div
               initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.8 }}
             >
-              <h2 className="text-4xl md:text-5xl font-bold mb-6">
+              <h2 className="text-4xl md:text-5xl font-bold mb-6 elegant-text">
                 Let's Create Magic Together
               </h2>
-              <p className="text-xl mb-8 opacity-90">
+              <p className="text-xl mb-8 opacity-90 font-light">
                 Ready to start planning your dream event? We'd love to hear from you.
               </p>
               <motion.button
                 whileHover={{ scale: 1.05 }}
                 whileTap={{ scale: 0.95 }}
-                className="bg-white text-purple-600 px-8 py-4 rounded-full font-semibold text-lg shadow-lg hover:shadow-xl transition-all duration-300"
+                className="bg-cream-50 text-sage-700 px-8 py-4 rounded-full font-medium text-lg shadow-lg hover:shadow-xl transition-all duration-300 border-2 border-transparent hover:border-cream-100"
               >
                 Get in Touch
               </motion.button>

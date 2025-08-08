@@ -162,15 +162,53 @@ const Home: NextPage = () => {
           </div>
         </section>
 
-        {/* Features Section */}
-        <section ref={featuresRef} className="py-20 bg-cream-50 relative">
+        {/* Features Section - Free-flowing Design */}
+        <section ref={featuresRef} className="py-20 bg-cream-50 relative overflow-hidden">
           <div className="absolute inset-0 leaf-pattern"></div>
+          
+          {/* Flowing wave SVG background */}
+          <div className="absolute inset-0 opacity-20">
+            <svg 
+              className="w-full h-full" 
+              viewBox="0 0 1200 600" 
+              preserveAspectRatio="none"
+              style={{ transform: 'scale(1.2)' }}
+            >
+              <motion.path
+                d="M0,200 Q300,100 600,200 T1200,200 L1200,600 L0,600 Z"
+                fill="url(#waveGradient1)"
+                initial={{ pathLength: 0 }}
+                animate={{ pathLength: 1 }}
+                transition={{ duration: 3, ease: "easeInOut" }}
+              />
+              <motion.path
+                d="M0,250 Q400,150 800,250 T1200,250 L1200,600 L0,600 Z"
+                fill="url(#waveGradient2)"
+                initial={{ pathLength: 0 }}
+                animate={{ pathLength: 1 }}
+                transition={{ duration: 3, delay: 0.5, ease: "easeInOut" }}
+              />
+              <defs>
+                <linearGradient id="waveGradient1" x1="0%" y1="0%" x2="100%" y2="0%">
+                  <stop offset="0%" stopColor="#a3b2a5" stopOpacity="0.3"/>
+                  <stop offset="50%" stopColor="#e2c2c6" stopOpacity="0.2"/>
+                  <stop offset="100%" stopColor="#d4a5a8" stopOpacity="0.3"/>
+                </linearGradient>
+                <linearGradient id="waveGradient2" x1="0%" y1="0%" x2="100%" y2="0%">
+                  <stop offset="0%" stopColor="#d4a5a8" stopOpacity="0.2"/>
+                  <stop offset="50%" stopColor="#a3b2a5" stopOpacity="0.3"/>
+                  <stop offset="100%" stopColor="#e2c2c6" stopOpacity="0.2"/>
+                </linearGradient>
+              </defs>
+            </svg>
+          </div>
+          
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
             <motion.div
               variants={containerVariants}
               initial="hidden"
               animate={featuresInView ? "visible" : "hidden"}
-              className="text-center mb-16"
+              className="text-center mb-20"
             >
               <motion.h2
                 variants={itemVariants}
@@ -186,23 +224,69 @@ const Home: NextPage = () => {
               </motion.p>
             </motion.div>
 
-            <div className="grid md:grid-cols-3 gap-8">
-              {features.map((feature, index) => (
-                <motion.div
-                  key={feature.title}
-                  variants={itemVariants}
-                  initial="hidden"
-                  animate={featuresInView ? "visible" : "hidden"}
-                  transition={{ delay: index * 0.2 }}
-                  className="text-center p-8 rounded-3xl bg-gradient-to-br from-cream-100 to-sage-50 hover:shadow-lg transition-all duration-500 border border-sage-100"
-                >
-                  <div className="inline-flex items-center justify-center w-20 h-20 bg-gradient-to-r from-sage-500 to-dusty-400 text-cream-50 rounded-full mb-6 sway" style={{animationDelay: `${index * 0.5}s`}}>
-                    {feature.icon}
+            {/* Free-flowing feature layout */}
+            <div className="relative min-h-[600px]">
+              {/* Premium Decor - Top Left */}
+              <motion.div
+                variants={itemVariants}
+                initial="hidden"
+                animate={featuresInView ? "visible" : "hidden"}
+                transition={{ delay: 0.2 }}
+                className="absolute top-0 left-0 md:left-[10%] w-80 max-w-full"
+              >
+                <div className="bg-gradient-to-br from-cream-100 to-sage-50 p-8 rounded-3xl shadow-lg hover:shadow-xl transition-all duration-500 border border-sage-100 transform rotate-[-2deg] hover:rotate-0">
+                  <div className="flex items-center mb-6">
+                    <div className="w-16 h-16 bg-gradient-to-r from-sage-500 to-dusty-400 text-cream-50 rounded-2xl flex items-center justify-center mr-4 sway">
+                      <SparklesIcon className="h-8 w-8" />
+                    </div>
+                    <h3 className="text-2xl font-semibold text-dusty-800 elegant-text">Premium Decor</h3>
                   </div>
-                  <h3 className="text-2xl font-semibold text-dusty-800 mb-4 elegant-text">{feature.title}</h3>
-                  <p className="text-dusty-600 text-lg font-light leading-relaxed">{feature.description}</p>
-                </motion.div>
-              ))}
+                  <p className="text-dusty-600 font-light leading-relaxed">Elegant and sophisticated decorations that transform any space into a magical venue.</p>
+                </div>
+              </motion.div>
+
+              {/* Personal Touch - Center Right */}
+              <motion.div
+                variants={itemVariants}
+                initial="hidden"
+                animate={featuresInView ? "visible" : "hidden"}
+                transition={{ delay: 0.4 }}
+                className="absolute top-[25%] right-0 md:right-[5%] w-80 max-w-full"
+              >
+                <div className="bg-gradient-to-br from-blush-50 to-cream-100 p-8 rounded-3xl shadow-lg hover:shadow-xl transition-all duration-500 border border-blush-100 transform rotate-[3deg] hover:rotate-0">
+                  <div className="flex items-center mb-6">
+                    <div className="w-16 h-16 bg-gradient-to-r from-blush-500 to-sage-400 text-cream-50 rounded-2xl flex items-center justify-center mr-4 float" style={{animationDelay: '1s'}}>
+                      <HeartIcon className="h-8 w-8" />
+                    </div>
+                    <h3 className="text-2xl font-semibold text-dusty-800 elegant-text">Personal Touch</h3>
+                  </div>
+                  <p className="text-dusty-600 font-light leading-relaxed">Every event is unique. We work closely with you to bring your vision to life.</p>
+                </div>
+              </motion.div>
+
+              {/* Quality Service - Bottom Center */}
+              <motion.div
+                variants={itemVariants}
+                initial="hidden"
+                animate={featuresInView ? "visible" : "hidden"}
+                transition={{ delay: 0.6 }}
+                className="absolute bottom-0 left-1/2 transform -translate-x-1/2 w-80 max-w-full"
+              >
+                <div className="bg-gradient-to-br from-dusty-50 to-sage-50 p-8 rounded-3xl shadow-lg hover:shadow-xl transition-all duration-500 border border-dusty-100 transform rotate-[-1deg] hover:rotate-0">
+                  <div className="flex items-center mb-6">
+                    <div className="w-16 h-16 bg-gradient-to-r from-dusty-500 to-blush-400 text-cream-50 rounded-2xl flex items-center justify-center mr-4 sway" style={{animationDelay: '2s'}}>
+                      <StarIcon className="h-8 w-8" />
+                    </div>
+                    <h3 className="text-2xl font-semibold text-dusty-800 elegant-text">Quality Service</h3>
+                  </div>
+                  <p className="text-dusty-600 font-light leading-relaxed">Professional setup, timely delivery, and exceptional customer service every time.</p>
+                </div>
+              </motion.div>
+
+              {/* Decorative flowing elements */}
+              <div className="absolute top-[15%] left-[35%] w-24 h-24 bg-gradient-to-br from-sage-200/40 to-blush-200/40 organic-blob sway" style={{animationDelay: '0.5s'}}></div>
+              <div className="absolute bottom-[35%] right-[25%] w-16 h-16 bg-gradient-to-br from-dusty-200/40 to-cream-200/40 organic-blob float" style={{animationDelay: '1.5s'}}></div>
+              <div className="absolute top-[45%] left-[15%] w-20 h-20 bg-gradient-to-br from-blush-200/30 to-sage-200/30 organic-blob sway" style={{animationDelay: '2.5s'}}></div>
             </div>
           </div>
         </section>
