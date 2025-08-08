@@ -1,4 +1,3 @@
-
 import type { NextPage } from 'next'
 import Head from 'next/head'
 import { motion } from 'framer-motion'
@@ -13,7 +12,7 @@ const Home: NextPage = () => {
     threshold: 0.1,
     triggerOnce: true
   })
-  
+
   const [featuresRef, featuresInView] = useInView({
     threshold: 0.1,
     triggerOnce: true
@@ -86,7 +85,7 @@ const Home: NextPage = () => {
   return (
     <div className="min-h-screen bg-gradient-to-br from-purple-50 via-pink-50 to-indigo-50">
       <Head>
-        <title>{siteConfig.name} - Premium Event Rentals & Decor</title>
+        <title>{`${siteConfig.name} | Premium Event Rentals & Decor`}</title>
         <meta name="description" content={siteConfig.description} />
         <link rel="icon" href="/favicon.ico" />
       </Head>
