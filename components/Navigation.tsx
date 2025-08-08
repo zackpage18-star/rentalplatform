@@ -11,7 +11,7 @@ const Navigation = () => {
   const [isOpen, setIsOpen] = useState(false)
 
   return (
-    <nav className="fixed w-full z-50 bg-white/90 backdrop-blur-md shadow-sm">
+    <nav className="fixed w-full z-50 bg-cream-50/95 backdrop-blur-md shadow-sm border-b border-sage-100">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex justify-between items-center py-4">
           <motion.div
@@ -19,7 +19,7 @@ const Navigation = () => {
             animate={{ opacity: 1, x: 0 }}
             transition={{ duration: 0.6 }}
           >
-            <Link href="/" className="text-2xl font-bold bg-gradient-to-r from-purple-600 to-pink-600 bg-clip-text text-transparent">
+            <Link href="/" className="text-2xl font-bold bg-gradient-to-r from-sage-600 to-dusty-500 bg-clip-text text-transparent elegant-text">
               Tathastu Events
             </Link>
           </motion.div>
@@ -35,8 +35,8 @@ const Navigation = () => {
               <Link
                 key={item.name}
                 href={item.href}
-                className={`text-gray-700 hover:text-purple-600 transition-colors font-medium ${
-                  router.pathname === item.href ? 'text-purple-600' : ''
+                className={`text-dusty-700 hover:text-sage-600 transition-colors font-medium ${
+                  router.pathname === item.href ? 'text-sage-600' : ''
                 }`}
               >
                 {item.name}
@@ -53,9 +53,9 @@ const Navigation = () => {
             onClick={() => setIsOpen(!isOpen)}
           >
             {isOpen ? (
-              <XMarkIcon className="h-6 w-6 text-gray-700" />
+              <XMarkIcon className="h-6 w-6 text-dusty-700" />
             ) : (
-              <Bars3Icon className="h-6 w-6 text-gray-700" />
+              <Bars3Icon className="h-6 w-6 text-dusty-700" />
             )}
           </motion.button>
         </div>
@@ -70,15 +70,15 @@ const Navigation = () => {
           }}
           transition={{ duration: 0.3 }}
         >
-          <div className="px-2 pt-2 pb-3 space-y-1 bg-white rounded-lg shadow-lg mt-2">
+          <div className="px-2 pt-2 pb-3 space-y-1 bg-cream-50 rounded-lg shadow-lg mt-2 border border-sage-100">
             {navigation.map((item) => (
               <Link
                 key={item.name}
                 href={item.href}
                 className={`block px-3 py-2 text-base font-medium rounded-md transition-colors ${
                   router.pathname === item.href
-                    ? 'text-purple-600 bg-purple-50'
-                    : 'text-gray-700 hover:text-purple-600 hover:bg-gray-50'
+                    ? 'text-sage-600 bg-sage-50'
+                    : 'text-dusty-700 hover:text-sage-600 hover:bg-sage-50'
                 }`}
                 onClick={() => setIsOpen(false)}
               >

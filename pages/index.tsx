@@ -83,7 +83,7 @@ const Home: NextPage = () => {
   ]
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-purple-50 via-pink-50 to-indigo-50">
+    <div className="min-h-screen bg-gradient-to-br from-cream-50 via-sage-50 to-dusty-50">
       <Head>
         <title>{`${siteConfig.name} | Premium Event Rentals & Decor`}</title>
         <meta name="description" content={siteConfig.description} />
@@ -95,7 +95,19 @@ const Home: NextPage = () => {
       <main>
         {/* Hero Section */}
         <section ref={heroRef} className="relative min-h-screen flex items-center justify-center overflow-hidden pt-16">
-          <div className="absolute inset-0 bg-gradient-to-br from-purple-600/20 via-pink-600/20 to-indigo-600/20"></div>
+          <div className="absolute inset-0 bg-gradient-to-br from-sage-600/10 via-blush-600/8 to-dusty-600/10"></div>
+          
+          {/* Decorative organic shapes */}
+          <div className="absolute top-20 right-10 w-64 h-64 bg-gradient-to-br from-sage-200/30 to-cream-200/30 organic-blob sway"></div>
+          <div className="absolute bottom-32 left-10 w-48 h-48 bg-gradient-to-br from-blush-200/20 to-dusty-200/30 organic-blob float" style={{animationDelay: '2s'}}></div>
+          
+          {/* Wedding imagery placeholder */}
+          <div className="absolute top-1/4 right-1/4 w-32 h-32 opacity-30 sway" style={{animationDelay: '1s'}}>
+            <div className="w-full h-full bg-gradient-to-br from-sage-300 to-sage-400 rounded-full flex items-center justify-center">
+              <SparklesIcon className="h-16 w-16 text-sage-600" />
+            </div>
+          </div>
+          
           <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
             <motion.div
               variants={containerVariants}
@@ -104,17 +116,17 @@ const Home: NextPage = () => {
             >
               <motion.h1
                 variants={itemVariants}
-                className="text-5xl md:text-7xl font-bold mb-6 gradient-text"
+                className="text-5xl md:text-7xl font-bold mb-6 gradient-text elegant-text"
               >
-                Transform Your
+                Where Dreams
                 <br />
-                Special Moments
+                Become Reality
               </motion.h1>
               <motion.p
                 variants={itemVariants}
-                className="text-xl md:text-2xl text-gray-700 mb-8 max-w-3xl mx-auto"
+                className="text-xl md:text-2xl text-dusty-700 mb-8 max-w-3xl mx-auto font-light"
               >
-                Premium event rentals and stunning decor that bring your vision to life.
+                Exquisite wedding rentals and enchanting decor that transform your special day into an unforgettable celebration.
                 Serving Langford, Victoria, and Vancouver Island.
               </motion.p>
               <motion.div
@@ -125,9 +137,9 @@ const Home: NextPage = () => {
                   <motion.button
                     whileHover={{ scale: 1.05 }}
                     whileTap={{ scale: 0.95 }}
-                    className="bg-gradient-to-r from-purple-600 to-pink-600 text-white px-8 py-4 rounded-full font-semibold text-lg shadow-lg hover:shadow-xl transition-all duration-300 flex items-center gap-2"
+                    className="bg-gradient-to-r from-sage-600 to-sage-500 text-cream-50 px-8 py-4 rounded-full font-medium text-lg shadow-lg hover:shadow-xl transition-all duration-300 flex items-center gap-2"
                   >
-                    View Our Rentals
+                    Explore Our Collection
                     <ChevronRightIcon className="h-5 w-5" />
                   </motion.button>
                 </Link>
@@ -135,24 +147,25 @@ const Home: NextPage = () => {
                   <motion.button
                     whileHover={{ scale: 1.05 }}
                     whileTap={{ scale: 0.95 }}
-                    className="border-2 border-purple-600 text-purple-600 px-8 py-4 rounded-full font-semibold text-lg hover:bg-purple-600 hover:text-white transition-all duration-300"
+                    className="border-2 border-sage-500 text-sage-600 px-8 py-4 rounded-full font-medium text-lg hover:bg-sage-500 hover:text-cream-50 transition-all duration-300"
                   >
-                    Get Quote
+                    Start Planning
                   </motion.button>
                 </Link>
               </motion.div>
             </motion.div>
           </div>
           <div className="absolute bottom-10 left-1/2 transform -translate-x-1/2 animate-bounce">
-            <div className="w-6 h-10 border-2 border-purple-600 rounded-full flex justify-center">
-              <div className="w-1 h-3 bg-purple-600 rounded-full mt-2 animate-pulse"></div>
+            <div className="w-6 h-10 border-2 border-sage-400 rounded-full flex justify-center">
+              <div className="w-1 h-3 bg-sage-400 rounded-full mt-2 animate-pulse"></div>
             </div>
           </div>
         </section>
 
         {/* Features Section */}
-        <section ref={featuresRef} className="py-16 bg-white">
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <section ref={featuresRef} className="py-20 bg-cream-50 relative">
+          <div className="absolute inset-0 leaf-pattern"></div>
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
             <motion.div
               variants={containerVariants}
               initial="hidden"
@@ -161,15 +174,15 @@ const Home: NextPage = () => {
             >
               <motion.h2
                 variants={itemVariants}
-                className="text-4xl md:text-5xl font-bold text-gray-900 mb-4"
+                className="text-4xl md:text-5xl font-bold text-dusty-800 mb-4 elegant-text"
               >
                 Why Choose Tathastu?
               </motion.h2>
               <motion.p
                 variants={itemVariants}
-                className="text-xl text-gray-600 max-w-2xl mx-auto"
+                className="text-xl text-dusty-600 max-w-2xl mx-auto font-light"
               >
-                We bring your vision to life with exceptional service and stunning decor
+                We bring your wedding vision to life with timeless elegance and meticulous attention to detail
               </motion.p>
             </motion.div>
 
@@ -181,13 +194,13 @@ const Home: NextPage = () => {
                   initial="hidden"
                   animate={featuresInView ? "visible" : "hidden"}
                   transition={{ delay: index * 0.2 }}
-                  className="text-center p-8 rounded-2xl bg-gradient-to-br from-purple-50 to-pink-50 hover:shadow-lg transition-all duration-300"
+                  className="text-center p-8 rounded-3xl bg-gradient-to-br from-cream-100 to-sage-50 hover:shadow-lg transition-all duration-500 border border-sage-100"
                 >
-                  <div className="inline-flex items-center justify-center w-16 h-16 bg-gradient-to-r from-purple-600 to-pink-600 text-white rounded-full mb-6">
+                  <div className="inline-flex items-center justify-center w-20 h-20 bg-gradient-to-r from-sage-500 to-dusty-400 text-cream-50 rounded-full mb-6 sway" style={{animationDelay: `${index * 0.5}s`}}>
                     {feature.icon}
                   </div>
-                  <h3 className="text-2xl font-bold text-gray-900 mb-4">{feature.title}</h3>
-                  <p className="text-gray-600 text-lg">{feature.description}</p>
+                  <h3 className="text-2xl font-semibold text-dusty-800 mb-4 elegant-text">{feature.title}</h3>
+                  <p className="text-dusty-600 text-lg font-light leading-relaxed">{feature.description}</p>
                 </motion.div>
               ))}
             </div>
@@ -195,8 +208,11 @@ const Home: NextPage = () => {
         </section>
 
         {/* Testimonials Section */}
-        <section ref={testimonialsRef} className="py-16 bg-gradient-to-r from-purple-100 to-pink-100">
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <section ref={testimonialsRef} className="py-20 bg-gradient-to-br from-sage-100 to-blush-50 relative">
+          <div className="absolute top-10 left-10 w-40 h-40 bg-gradient-to-br from-dusty-200/20 to-sage-200/20 organic-blob float"></div>
+          <div className="absolute bottom-10 right-10 w-32 h-32 bg-gradient-to-br from-blush-200/30 to-cream-200/30 organic-blob sway" style={{animationDelay: '3s'}}></div>
+          
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
             <motion.div
               variants={containerVariants}
               initial="hidden"
@@ -205,10 +221,16 @@ const Home: NextPage = () => {
             >
               <motion.h2
                 variants={itemVariants}
-                className="text-4xl md:text-5xl font-bold text-gray-900 mb-4"
+                className="text-4xl md:text-5xl font-bold text-dusty-800 mb-4 elegant-text"
               >
-                What Our Clients Say
+                Love Stories & Celebrations
               </motion.h2>
+              <motion.p
+                variants={itemVariants}
+                className="text-xl text-dusty-600 font-light"
+              >
+                Hear from couples who trusted us with their most precious moments
+              </motion.p>
             </motion.div>
 
             <div className="grid md:grid-cols-3 gap-8">
@@ -219,12 +241,13 @@ const Home: NextPage = () => {
                   initial="hidden"
                   animate={testimonialsInView ? "visible" : "hidden"}
                   transition={{ delay: index * 0.2 }}
-                  className="bg-white p-8 rounded-2xl shadow-lg hover:shadow-xl transition-all duration-300"
+                  className="bg-cream-50 p-8 rounded-3xl shadow-lg hover:shadow-xl transition-all duration-500 border border-sage-100 relative overflow-hidden"
                 >
-                  <p className="text-gray-600 text-lg mb-6 italic">"{testimonial.text}"</p>
-                  <div className="border-t pt-4">
-                    <h4 className="font-semibold text-gray-900">{testimonial.name}</h4>
-                    <p className="text-purple-600">{testimonial.event}</p>
+                  <div className="absolute top-4 right-4 text-sage-300 text-6xl font-serif">"</div>
+                  <p className="text-dusty-600 text-lg mb-6 italic font-light relative z-10">"{testimonial.text}"</p>
+                  <div className="border-t border-sage-200 pt-4">
+                    <h4 className="font-medium text-dusty-800 elegant-text">{testimonial.name}</h4>
+                    <p className="text-sage-600 font-light">{testimonial.event}</p>
                   </div>
                 </motion.div>
               ))}
@@ -233,27 +256,34 @@ const Home: NextPage = () => {
         </section>
 
         {/* CTA Section */}
-        <section className="py-16 bg-gradient-to-r from-purple-600 to-pink-600 text-white">
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+        <section className="py-20 bg-gradient-to-r from-sage-600 via-dusty-500 to-blush-500 text-cream-50 relative overflow-hidden">
+          <div className="absolute inset-0 bg-gradient-to-br from-sage-800/20 to-dusty-800/20"></div>
+          <div className="absolute top-1/4 right-1/4 w-64 h-64 bg-cream-200/10 organic-blob sway"></div>
+          <div className="absolute bottom-1/4 left-1/4 w-48 h-48 bg-sage-200/10 organic-blob float" style={{animationDelay: '2s'}}></div>
+          
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center relative z-10">
             <motion.div
               initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.8 }}
-              className="max-w-3xl mx-auto"
+              className="max-w-4xl mx-auto"
             >
-              <h2 className="text-4xl md:text-5xl font-bold mb-6">
-                Ready to Create Something Amazing?
+              <h2 className="text-4xl md:text-6xl font-bold mb-6 elegant-text">
+                Let's Create Your
+                <br className="hidden sm:block" />
+                Perfect Moment
               </h2>
-              <p className="text-xl mb-8 opacity-90">
-                Let's discuss your event and bring your vision to life
+              <p className="text-xl md:text-2xl mb-8 opacity-90 font-light">
+                Every love story deserves a beautiful beginning.
+                Let's design yours together.
               </p>
               <Link href="/contact">
                 <motion.button
                   whileHover={{ scale: 1.05 }}
                   whileTap={{ scale: 0.95 }}
-                  className="bg-white text-purple-600 px-8 py-4 rounded-full font-semibold text-lg shadow-lg hover:shadow-xl transition-all duration-300"
+                  className="bg-cream-50 text-sage-700 px-10 py-5 rounded-full font-medium text-lg shadow-lg hover:shadow-xl transition-all duration-300 border-2 border-transparent hover:border-cream-100"
                 >
-                  Start Planning Your Event
+                  Begin Your Journey
                 </motion.button>
               </Link>
             </motion.div>
@@ -261,27 +291,28 @@ const Home: NextPage = () => {
         </section>
       </main>
 
-      <footer className="bg-gray-900 text-white py-12">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <footer className="bg-dusty-800 text-cream-100 py-16 relative">
+        <div className="absolute inset-0 bg-gradient-to-br from-sage-800/30 to-dusty-900/50"></div>
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
           <div className="grid md:grid-cols-3 gap-8">
             <div>
-              <h3 className="text-2xl font-bold mb-4 gradient-text">Tathastu Events</h3>
-              <p className="text-gray-400 mb-4">{siteConfig.description}</p>
+              <h3 className="text-3xl font-bold mb-4 elegant-text text-sage-200">Tathastu Events</h3>
+              <p className="text-cream-200 mb-4 font-light leading-relaxed">{siteConfig.description}</p>
             </div>
             <div>
-              <h4 className="text-lg font-semibold mb-4">Contact Info</h4>
-              <p className="text-gray-400 mb-2">{siteConfig.links.address}</p>
-              <p className="text-gray-400 mb-2">{siteConfig.links.phone}</p>
-              <p className="text-gray-400">{siteConfig.links.email}</p>
+              <h4 className="text-lg font-medium mb-4 text-sage-200 elegant-text">Contact Information</h4>
+              <p className="text-cream-200 mb-2 font-light">{siteConfig.links.address}</p>
+              <p className="text-cream-200 mb-2 font-light">{siteConfig.links.phone}</p>
+              <p className="text-cream-200 font-light">{siteConfig.links.email}</p>
             </div>
             <div>
-              <h4 className="text-lg font-semibold mb-4">Business Hours</h4>
-              <p className="text-gray-400 mb-2">Weekdays: {siteConfig.business.hours.weekdays}</p>
-              <p className="text-gray-400">Weekends: {siteConfig.business.hours.weekends}</p>
+              <h4 className="text-lg font-medium mb-4 text-sage-200 elegant-text">Consultation Hours</h4>
+              <p className="text-cream-200 mb-2 font-light">Weekdays: {siteConfig.business.hours.weekdays}</p>
+              <p className="text-cream-200 font-light">Weekends: {siteConfig.business.hours.weekends}</p>
             </div>
           </div>
-          <div className="border-t border-gray-800 mt-8 pt-8 text-center text-gray-400">
-            <p>&copy; 2024 {siteConfig.name}. All rights reserved.</p>
+          <div className="border-t border-dusty-600 mt-12 pt-8 text-center text-cream-300">
+            <p className="font-light">&copy; 2024 {siteConfig.name}. Crafting beautiful moments with love.</p>
           </div>
         </div>
       </footer>
