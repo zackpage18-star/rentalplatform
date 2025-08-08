@@ -5,136 +5,149 @@ import { motion } from 'framer-motion'
 import { useInView } from 'react-intersection-observer'
 import { ChevronRightIcon, SparklesIcon, HeartIcon, StarIcon } from '@heroicons/react/24/solid'
 import Link from 'next/link'
+import Navigation from '../components/Navigation'
+import { siteConfig } from '../lib/siteConfig'
 
 const Home: NextPage = () => {
-  const [heroRef, heroInView] = useInView({ triggerOnce: true, threshold: 0.1 })
-  const [featuresRef, featuresInView] = useInView({ triggerOnce: true, threshold: 0.1 })
-  const [servicesRef, servicesInView] = useInView({ triggerOnce: true, threshold: 0.1 })
+  const [heroRef, heroInView] = useInView({
+    threshold: 0.1,
+    triggerOnce: true
+  })
+  
+  const [featuresRef, featuresInView] = useInView({
+    threshold: 0.1,
+    triggerOnce: true
+  })
+
+  const [testimonialsRef, testimonialsInView] = useInView({
+    threshold: 0.1,
+    triggerOnce: true
+  })
 
   const containerVariants = {
     hidden: { opacity: 0 },
     visible: {
       opacity: 1,
       transition: {
-        staggerChildren: 0.2,
-        delayChildren: 0.3
+        delayChildren: 0.3,
+        staggerChildren: 0.2
       }
     }
   }
 
   const itemVariants = {
-    hidden: { opacity: 0, y: 50 },
+    hidden: { y: 20, opacity: 0 },
     visible: {
-      opacity: 1,
       y: 0,
-      transition: { duration: 0.8, ease: "easeOut" }
-    }
-  }
-
-  const floatingVariants = {
-    floating: {
-      y: [-10, 10, -10],
+      opacity: 1,
       transition: {
-        duration: 4,
-        repeat: Infinity,
-        ease: "easeInOut"
+        duration: 0.8,
+        ease: "easeOut"
       }
     }
   }
 
+  const features = [
+    {
+      icon: <SparklesIcon className="h-8 w-8" />,
+      title: "Premium Decor",
+      description: "Elegant and sophisticated decorations that transform any space into a magical venue."
+    },
+    {
+      icon: <HeartIcon className="h-8 w-8" />,
+      title: "Personal Touch",
+      description: "Every event is unique. We work closely with you to bring your vision to life."
+    },
+    {
+      icon: <StarIcon className="h-8 w-8" />,
+      title: "Quality Service",
+      description: "Professional setup, timely delivery, and exceptional customer service every time."
+    }
+  ]
+
+  const testimonials = [
+    {
+      name: "Sarah Johnson",
+      event: "Wedding Reception",
+      text: "Tathastu made our wedding absolutely magical. The attention to detail was incredible!"
+    },
+    {
+      name: "Mike Chen",
+      event: "Corporate Event",
+      text: "Professional, creative, and reliable. They exceeded all our expectations."
+    },
+    {
+      name: "Emily Davis",
+      event: "Birthday Party",
+      text: "The decorations were stunning and the setup was flawless. Highly recommend!"
+    }
+  ]
+
   return (
-    <>
+    <div className="min-h-screen bg-gradient-to-br from-purple-50 via-pink-50 to-indigo-50">
       <Head>
-        <title>Tathastu Event Design & Decor | Premium Event Rentals in Langford, BC</title>
-        <meta name="description" content="Transform your special events with Tathastu Event Design & Decor. Premium event rentals, wedding decor, and party supplies in Langford, BC, Canada." />
-        <meta name="keywords" content="event rental, wedding decor, party supplies, Langford BC, event design, decoration rental" />
-        <meta property="og:title" content="Tathastu Event Design & Decor | Premium Event Rentals" />
-        <meta property="og:description" content="Transform your special events with premium rental services in Langford, BC" />
-        <meta property="og:image" content="/og-image.jpg" />
-        <meta property="og:url" content="https://tathastu-events.com" />
-        <meta name="twitter:card" content="summary_large_image" />
+        <title>{siteConfig.name} - Premium Event Rentals & Decor</title>
+        <meta name="description" content={siteConfig.description} />
         <link rel="icon" href="/favicon.ico" />
       </Head>
 
-      <div className="min-h-screen bg-gradient-to-br from-purple-50 via-pink-50 to-indigo-50">
-        {/* Navigation */}
-        <nav className="fixed w-full z-50 bg-white/90 backdrop-blur-md shadow-sm">
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div className="flex justify-between items-center py-4">
-              <motion.div
-                initial={{ opacity: 0, x: -20 }}
-                animate={{ opacity: 1, x: 0 }}
-                transition={{ duration: 0.6 }}
-                className="text-2xl font-bold bg-gradient-to-r from-purple-600 to-pink-600 bg-clip-text text-transparent"
-              >
-                Tathastu Events
-              </motion.div>
-              <motion.div
-                initial={{ opacity: 0, x: 20 }}
-                animate={{ opacity: 1, x: 0 }}
-                transition={{ duration: 0.6, delay: 0.2 }}
-                className="hidden md:flex space-x-8"
-              >
-                <Link href="/" className="text-gray-700 hover:text-purple-600 transition-colors">Home</Link>
-                <Link href="/rentals" className="text-gray-700 hover:text-purple-600 transition-colors">Rentals</Link>
-                <Link href="/about" className="text-gray-700 hover:text-purple-600 transition-colors">About</Link>
-                <Link href="/contact" className="text-gray-700 hover:text-purple-600 transition-colors">Contact</Link>
-              </motion.div>
-            </div>
-          </div>
-        </nav>
+      <Navigation />
 
+      <main>
         {/* Hero Section */}
-        <section ref={heroRef} className="pt-24 pb-16">
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <section ref={heroRef} className="relative min-h-screen flex items-center justify-center overflow-hidden pt-16">
+          <div className="absolute inset-0 bg-gradient-to-br from-purple-600/20 via-pink-600/20 to-indigo-600/20"></div>
+          <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
             <motion.div
               variants={containerVariants}
               initial="hidden"
               animate={heroInView ? "visible" : "hidden"}
-              className="text-center"
             >
-              <motion.div variants={itemVariants} className="relative">
-                <motion.div
-                  variants={floatingVariants}
-                  animate="floating"
-                  className="absolute -top-8 left-1/2 transform -translate-x-1/2"
-                >
-                  <SparklesIcon className="w-12 h-12 text-yellow-400" />
-                </motion.div>
-                <h1 className="text-5xl md:text-7xl font-bold text-gray-900 mb-6 leading-tight">
-                  Transform Your
-                  <span className="block bg-gradient-to-r from-purple-600 via-pink-600 to-indigo-600 bg-clip-text text-transparent">
-                    Special Moments
-                  </span>
-                </h1>
-              </motion.div>
-              
+              <motion.h1
+                variants={itemVariants}
+                className="text-5xl md:text-7xl font-bold mb-6 gradient-text"
+              >
+                Transform Your
+                <br />
+                Special Moments
+              </motion.h1>
               <motion.p
                 variants={itemVariants}
-                className="text-xl md:text-2xl text-gray-600 mb-8 max-w-3xl mx-auto"
+                className="text-xl md:text-2xl text-gray-700 mb-8 max-w-3xl mx-auto"
               >
-                Premium event design and decor rentals in Langford, BC. From intimate gatherings to grand celebrations.
+                Premium event rentals and stunning decor that bring your vision to life.
+                Serving Langford, Victoria, and Vancouver Island.
               </motion.p>
-              
               <motion.div
                 variants={itemVariants}
-                className="flex flex-col sm:flex-row gap-4 justify-center"
+                className="flex flex-col sm:flex-row gap-4 justify-center items-center"
               >
-                <Link
-                  href="/rentals"
-                  className="group bg-gradient-to-r from-purple-600 to-pink-600 text-white px-8 py-4 rounded-full text-lg font-semibold hover:shadow-xl transition-all duration-300 transform hover:scale-105"
-                >
-                  Explore Rentals
-                  <ChevronRightIcon className="w-5 h-5 inline ml-2 group-hover:translate-x-1 transition-transform" />
+                <Link href="/rentals">
+                  <motion.button
+                    whileHover={{ scale: 1.05 }}
+                    whileTap={{ scale: 0.95 }}
+                    className="bg-gradient-to-r from-purple-600 to-pink-600 text-white px-8 py-4 rounded-full font-semibold text-lg shadow-lg hover:shadow-xl transition-all duration-300 flex items-center gap-2"
+                  >
+                    View Our Rentals
+                    <ChevronRightIcon className="h-5 w-5" />
+                  </motion.button>
                 </Link>
-                <Link
-                  href="/contact"
-                  className="border-2 border-purple-600 text-purple-600 px-8 py-4 rounded-full text-lg font-semibold hover:bg-purple-600 hover:text-white transition-all duration-300"
-                >
-                  Get Quote
+                <Link href="/contact">
+                  <motion.button
+                    whileHover={{ scale: 1.05 }}
+                    whileTap={{ scale: 0.95 }}
+                    className="border-2 border-purple-600 text-purple-600 px-8 py-4 rounded-full font-semibold text-lg hover:bg-purple-600 hover:text-white transition-all duration-300"
+                  >
+                    Get Quote
+                  </motion.button>
                 </Link>
               </motion.div>
             </motion.div>
+          </div>
+          <div className="absolute bottom-10 left-1/2 transform -translate-x-1/2 animate-bounce">
+            <div className="w-6 h-10 border-2 border-purple-600 rounded-full flex justify-center">
+              <div className="w-1 h-3 bg-purple-600 rounded-full mt-2 animate-pulse"></div>
+            </div>
           </div>
         </section>
 
@@ -161,114 +174,119 @@ const Home: NextPage = () => {
               </motion.p>
             </motion.div>
 
-            <motion.div
-              variants={containerVariants}
-              initial="hidden"
-              animate={featuresInView ? "visible" : "hidden"}
-              className="grid md:grid-cols-3 gap-8"
-            >
-              <motion.div
-                variants={itemVariants}
-                className="group p-8 rounded-2xl bg-gradient-to-br from-purple-50 to-pink-50 hover:shadow-xl transition-all duration-300 transform hover:-translate-y-2"
-              >
+            <div className="grid md:grid-cols-3 gap-8">
+              {features.map((feature, index) => (
                 <motion.div
-                  className="w-16 h-16 bg-gradient-to-r from-purple-500 to-pink-500 rounded-xl flex items-center justify-center mb-6 mx-auto group-hover:scale-110 transition-transform duration-300"
+                  key={feature.title}
+                  variants={itemVariants}
+                  initial="hidden"
+                  animate={featuresInView ? "visible" : "hidden"}
+                  transition={{ delay: index * 0.2 }}
+                  className="text-center p-8 rounded-2xl bg-gradient-to-br from-purple-50 to-pink-50 hover:shadow-lg transition-all duration-300"
                 >
-                  <HeartIcon className="w-8 h-8 text-white" />
+                  <div className="inline-flex items-center justify-center w-16 h-16 bg-gradient-to-r from-purple-600 to-pink-600 text-white rounded-full mb-6">
+                    {feature.icon}
+                  </div>
+                  <h3 className="text-2xl font-bold text-gray-900 mb-4">{feature.title}</h3>
+                  <p className="text-gray-600 text-lg">{feature.description}</p>
                 </motion.div>
-                <h3 className="text-2xl font-bold text-gray-900 mb-4 text-center">Personalized Service</h3>
-                <p className="text-gray-600 text-center">Every event is unique. We work closely with you to bring your vision to life.</p>
-              </motion.div>
-
-              <motion.div
-                variants={itemVariants}
-                className="group p-8 rounded-2xl bg-gradient-to-br from-indigo-50 to-purple-50 hover:shadow-xl transition-all duration-300 transform hover:-translate-y-2"
-              >
-                <motion.div
-                  className="w-16 h-16 bg-gradient-to-r from-indigo-500 to-purple-500 rounded-xl flex items-center justify-center mb-6 mx-auto group-hover:scale-110 transition-transform duration-300"
-                >
-                  <StarIcon className="w-8 h-8 text-white" />
-                </motion.div>
-                <h3 className="text-2xl font-bold text-gray-900 mb-4 text-center">Premium Quality</h3>
-                <p className="text-gray-600 text-center">Top-tier decor and equipment that makes your event unforgettable.</p>
-              </motion.div>
-
-              <motion.div
-                variants={itemVariants}
-                className="group p-8 rounded-2xl bg-gradient-to-br from-pink-50 to-indigo-50 hover:shadow-xl transition-all duration-300 transform hover:-translate-y-2"
-              >
-                <motion.div
-                  className="w-16 h-16 bg-gradient-to-r from-pink-500 to-indigo-500 rounded-xl flex items-center justify-center mb-6 mx-auto group-hover:scale-110 transition-transform duration-300"
-                >
-                  <SparklesIcon className="w-8 h-8 text-white" />
-                </motion.div>
-                <h3 className="text-2xl font-bold text-gray-900 mb-4 text-center">Full Service</h3>
-                <p className="text-gray-600 text-center">From design consultation to setup and breakdown - we handle it all.</p>
-              </motion.div>
-            </motion.div>
+              ))}
+            </div>
           </div>
         </section>
 
-        {/* Services Preview */}
-        <section ref={servicesRef} className="py-16 bg-gradient-to-r from-purple-600 to-pink-600">
+        {/* Testimonials Section */}
+        <section ref={testimonialsRef} className="py-16 bg-gradient-to-r from-purple-100 to-pink-100">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <motion.div
               variants={containerVariants}
               initial="hidden"
-              animate={servicesInView ? "visible" : "hidden"}
-              className="text-center text-white"
+              animate={testimonialsInView ? "visible" : "hidden"}
+              className="text-center mb-16"
             >
               <motion.h2
                 variants={itemVariants}
-                className="text-4xl md:text-5xl font-bold mb-8"
+                className="text-4xl md:text-5xl font-bold text-gray-900 mb-4"
               >
-                Perfect for Every Occasion
+                What Our Clients Say
               </motion.h2>
-              <motion.div
-                variants={containerVariants}
-                className="grid md:grid-cols-4 gap-6 mt-12"
-              >
-                {['Weddings', 'Corporate Events', 'Birthday Parties', 'Baby Showers'].map((service, index) => (
-                  <motion.div
-                    key={service}
-                    variants={itemVariants}
-                    className="bg-white/20 backdrop-blur-sm rounded-xl p-6 hover:bg-white/30 transition-all duration-300 transform hover:scale-105"
-                  >
-                    <h3 className="text-xl font-semibold mb-2">{service}</h3>
-                    <p className="text-white/80">Beautiful decor and rentals</p>
-                  </motion.div>
-                ))}
-              </motion.div>
             </motion.div>
+
+            <div className="grid md:grid-cols-3 gap-8">
+              {testimonials.map((testimonial, index) => (
+                <motion.div
+                  key={testimonial.name}
+                  variants={itemVariants}
+                  initial="hidden"
+                  animate={testimonialsInView ? "visible" : "hidden"}
+                  transition={{ delay: index * 0.2 }}
+                  className="bg-white p-8 rounded-2xl shadow-lg hover:shadow-xl transition-all duration-300"
+                >
+                  <p className="text-gray-600 text-lg mb-6 italic">"{testimonial.text}"</p>
+                  <div className="border-t pt-4">
+                    <h4 className="font-semibold text-gray-900">{testimonial.name}</h4>
+                    <p className="text-purple-600">{testimonial.event}</p>
+                  </div>
+                </motion.div>
+              ))}
+            </div>
           </div>
         </section>
 
         {/* CTA Section */}
-        <section className="py-16 bg-gray-50">
+        <section className="py-16 bg-gradient-to-r from-purple-600 to-pink-600 text-white">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
             <motion.div
-              initial={{ opacity: 0, y: 30 }}
+              initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.8 }}
-              viewport={{ once: true }}
+              className="max-w-3xl mx-auto"
             >
-              <h2 className="text-4xl font-bold text-gray-900 mb-4">
-                Ready to Create Magic?
+              <h2 className="text-4xl md:text-5xl font-bold mb-6">
+                Ready to Create Something Amazing?
               </h2>
-              <p className="text-xl text-gray-600 mb-8">
-                Located in beautiful Langford, BC - Serving Vancouver Island
+              <p className="text-xl mb-8 opacity-90">
+                Let's discuss your event and bring your vision to life
               </p>
-              <Link
-                href="/contact"
-                className="inline-block bg-gradient-to-r from-purple-600 to-pink-600 text-white px-10 py-4 rounded-full text-lg font-semibold hover:shadow-xl transition-all duration-300 transform hover:scale-105"
-              >
-                Start Planning Today
+              <Link href="/contact">
+                <motion.button
+                  whileHover={{ scale: 1.05 }}
+                  whileTap={{ scale: 0.95 }}
+                  className="bg-white text-purple-600 px-8 py-4 rounded-full font-semibold text-lg shadow-lg hover:shadow-xl transition-all duration-300"
+                >
+                  Start Planning Your Event
+                </motion.button>
               </Link>
             </motion.div>
           </div>
         </section>
-      </div>
-    </>
+      </main>
+
+      <footer className="bg-gray-900 text-white py-12">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="grid md:grid-cols-3 gap-8">
+            <div>
+              <h3 className="text-2xl font-bold mb-4 gradient-text">Tathastu Events</h3>
+              <p className="text-gray-400 mb-4">{siteConfig.description}</p>
+            </div>
+            <div>
+              <h4 className="text-lg font-semibold mb-4">Contact Info</h4>
+              <p className="text-gray-400 mb-2">{siteConfig.links.address}</p>
+              <p className="text-gray-400 mb-2">{siteConfig.links.phone}</p>
+              <p className="text-gray-400">{siteConfig.links.email}</p>
+            </div>
+            <div>
+              <h4 className="text-lg font-semibold mb-4">Business Hours</h4>
+              <p className="text-gray-400 mb-2">Weekdays: {siteConfig.business.hours.weekdays}</p>
+              <p className="text-gray-400">Weekends: {siteConfig.business.hours.weekends}</p>
+            </div>
+          </div>
+          <div className="border-t border-gray-800 mt-8 pt-8 text-center text-gray-400">
+            <p>&copy; 2024 {siteConfig.name}. All rights reserved.</p>
+          </div>
+        </div>
+      </footer>
+    </div>
   )
 }
 

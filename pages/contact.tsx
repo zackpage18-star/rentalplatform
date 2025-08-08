@@ -3,308 +3,275 @@ import type { NextPage } from 'next'
 import Head from 'next/head'
 import { motion } from 'framer-motion'
 import { useInView } from 'react-intersection-observer'
-import { useState } from 'react'
 import { PhoneIcon, EnvelopeIcon, MapPinIcon, ClockIcon } from '@heroicons/react/24/solid'
+import Navigation from '../components/Navigation'
+import { siteConfig } from '../lib/siteConfig'
 
 const Contact: NextPage = () => {
-  const [formRef, formInView] = useInView({ triggerOnce: true, threshold: 0.1 })
-  const [infoRef, infoInView] = useInView({ triggerOnce: true, threshold: 0.1 })
-  
-  const [formData, setFormData] = useState({
-    name: '',
-    email: '',
-    phone: '',
-    eventDate: '',
-    eventType: '',
-    message: ''
+  const [heroRef, heroInView] = useInView({
+    threshold: 0.1,
+    triggerOnce: true
   })
 
-  const handleInputChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>) => {
-    const { name, value } = e.target
-    setFormData(prev => ({ ...prev, [name]: value }))
-  }
+  const [formRef, formInView] = useInView({
+    threshold: 0.1,
+    triggerOnce: true
+  })
 
-  const handleSubmit = (e: React.FormEvent) => {
-    e.preventDefault()
-    // Handle form submission
-    console.log('Form submitted:', formData)
-    // Reset form or show success message
-  }
+  const [infoRef, infoInView] = useInView({
+    threshold: 0.1,
+    triggerOnce: true
+  })
 
   const containerVariants = {
     hidden: { opacity: 0 },
     visible: {
       opacity: 1,
       transition: {
-        staggerChildren: 0.2,
-        delayChildren: 0.1
+        delayChildren: 0.3,
+        staggerChildren: 0.2
       }
     }
   }
 
   const itemVariants = {
-    hidden: { opacity: 0, y: 30 },
+    hidden: { y: 20, opacity: 0 },
     visible: {
-      opacity: 1,
       y: 0,
-      transition: { duration: 0.8, ease: "easeOut" }
+      opacity: 1,
+      transition: {
+        duration: 0.8,
+        ease: "easeOut"
+      }
     }
   }
 
+  const contactInfo = [
+    {
+      icon: <PhoneIcon className="h-6 w-6" />,
+      title: "Phone",
+      details: siteConfig.links.phone,
+      description: "Call us for immediate assistance"
+    },
+    {
+      icon: <EnvelopeIcon className="h-6 w-6" />,
+      title: "Email",
+      details: siteConfig.links.email,
+      description: "Send us your event details"
+    },
+    {
+      icon: <MapPinIcon className="h-6 w-6" />,
+      title: "Location",
+      details: siteConfig.links.address,
+      description: "Visit us for consultations"
+    },
+    {
+      icon: <ClockIcon className="h-6 w-6" />,
+      title: "Business Hours",
+      details: `${siteConfig.business.hours.weekdays} (Mon-Fri)`,
+      description: siteConfig.business.hours.weekends
+    }
+  ]
+
   return (
-    <>
+    <div className="min-h-screen bg-gradient-to-br from-purple-50 via-pink-50 to-indigo-50">
       <Head>
-        <title>Contact Us | Tathastu Event Design & Decor</title>
-        <meta name="description" content="Get in touch with Tathastu Event Design & Decor in Langford, BC. Request a quote for your event or ask about our rental services." />
+        <title>Contact Us - {siteConfig.name}</title>
+        <meta name="description" content="Get in touch with Tathastu Event Design & Decor for your event planning needs. Contact us for quotes and consultations." />
+        <link rel="icon" href="/favicon.ico" />
       </Head>
 
-      <div className="min-h-screen bg-gray-50 pt-20">
+      <Navigation />
+
+      <main>
         {/* Hero Section */}
-        <section className="bg-gradient-to-r from-purple-600 to-pink-600 text-white py-16">
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <section ref={heroRef} className="relative py-24 pt-32 overflow-hidden">
+          <div className="absolute inset-0 bg-gradient-to-br from-purple-600/10 via-pink-600/10 to-indigo-600/10"></div>
+          <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
             <motion.div
-              initial={{ opacity: 0, y: 30 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.8 }}
-              className="text-center"
+              variants={containerVariants}
+              initial="hidden"
+              animate={heroInView ? "visible" : "hidden"}
             >
-              <h1 className="text-5xl md:text-6xl font-bold mb-6">Get In Touch</h1>
-              <p className="text-xl max-w-2xl mx-auto">
-                Ready to start planning your dream event? We'd love to hear from you!
-              </p>
+              <motion.h1
+                variants={itemVariants}
+                className="text-5xl md:text-6xl font-bold mb-6 gradient-text"
+              >
+                Let's Plan Together
+              </motion.h1>
+              <motion.p
+                variants={itemVariants}
+                className="text-xl md:text-2xl text-gray-700 mb-8 max-w-3xl mx-auto"
+              >
+                Ready to create something magical? Get in touch and let's discuss your vision.
+              </motion.p>
             </motion.div>
           </div>
         </section>
 
-        {/* Contact Information */}
-        <section ref={infoRef} className="py-16 bg-white">
+        {/* Contact Form and Info Section */}
+        <section className="py-16">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <motion.div
-              variants={containerVariants}
-              initial="hidden"
-              animate={infoInView ? "visible" : "hidden"}
-            >
-              <motion.h2
-                variants={itemVariants}
-                className="text-4xl font-bold text-center text-gray-900 mb-12"
+            <div className="grid lg:grid-cols-2 gap-12">
+              {/* Contact Form */}
+              <motion.div
+                ref={formRef}
+                variants={containerVariants}
+                initial="hidden"
+                animate={formInView ? "visible" : "hidden"}
+                className="bg-white rounded-2xl shadow-lg p-8"
               >
-                Let's Connect
-              </motion.h2>
-              
-              <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
-                <motion.div
+                <motion.h2
                   variants={itemVariants}
-                  className="text-center group"
+                  className="text-3xl font-bold text-gray-900 mb-6"
                 >
-                  <motion.div
-                    className="w-16 h-16 bg-gradient-to-r from-purple-500 to-pink-500 rounded-2xl flex items-center justify-center mx-auto mb-4 group-hover:scale-110 transition-transform duration-300"
-                  >
-                    <PhoneIcon className="w-8 h-8 text-white" />
+                  Send us a Message
+                </motion.h2>
+                <form className="space-y-6">
+                  <motion.div variants={itemVariants} className="grid md:grid-cols-2 gap-4">
+                    <div>
+                      <label htmlFor="firstName" className="block text-sm font-medium text-gray-700 mb-2">
+                        First Name
+                      </label>
+                      <input
+                        type="text"
+                        id="firstName"
+                        name="firstName"
+                        className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-purple-500 focus:border-transparent"
+                        required
+                      />
+                    </div>
+                    <div>
+                      <label htmlFor="lastName" className="block text-sm font-medium text-gray-700 mb-2">
+                        Last Name
+                      </label>
+                      <input
+                        type="text"
+                        id="lastName"
+                        name="lastName"
+                        className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-purple-500 focus:border-transparent"
+                        required
+                      />
+                    </div>
                   </motion.div>
-                  <h3 className="text-lg font-semibold text-gray-900 mb-2">Phone</h3>
-                  <p className="text-gray-600">(250) 555-0123</p>
-                </motion.div>
-
-                <motion.div
-                  variants={itemVariants}
-                  className="text-center group"
-                >
-                  <motion.div
-                    className="w-16 h-16 bg-gradient-to-r from-indigo-500 to-purple-500 rounded-2xl flex items-center justify-center mx-auto mb-4 group-hover:scale-110 transition-transform duration-300"
-                  >
-                    <EnvelopeIcon className="w-8 h-8 text-white" />
-                  </motion.div>
-                  <h3 className="text-lg font-semibold text-gray-900 mb-2">Email</h3>
-                  <p className="text-gray-600">hello@tathastuevent.com</p>
-                </motion.div>
-
-                <motion.div
-                  variants={itemVariants}
-                  className="text-center group"
-                >
-                  <motion.div
-                    className="w-16 h-16 bg-gradient-to-r from-pink-500 to-red-500 rounded-2xl flex items-center justify-center mx-auto mb-4 group-hover:scale-110 transition-transform duration-300"
-                  >
-                    <MapPinIcon className="w-8 h-8 text-white" />
-                  </motion.div>
-                  <h3 className="text-lg font-semibold text-gray-900 mb-2">Location</h3>
-                  <p className="text-gray-600">Langford, BC, Canada</p>
-                </motion.div>
-
-                <motion.div
-                  variants={itemVariants}
-                  className="text-center group"
-                >
-                  <motion.div
-                    className="w-16 h-16 bg-gradient-to-r from-green-500 to-teal-500 rounded-2xl flex items-center justify-center mx-auto mb-4 group-hover:scale-110 transition-transform duration-300"
-                  >
-                    <ClockIcon className="w-8 h-8 text-white" />
-                  </motion.div>
-                  <h3 className="text-lg font-semibold text-gray-900 mb-2">Hours</h3>
-                  <p className="text-gray-600">Mon-Fri: 9AM-6PM</p>
-                </motion.div>
-              </div>
-            </motion.div>
-          </div>
-        </section>
-
-        {/* Contact Form */}
-        <section ref={formRef} className="py-16">
-          <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-            <motion.div
-              variants={containerVariants}
-              initial="hidden"
-              animate={formInView ? "visible" : "hidden"}
-            >
-              <motion.div variants={itemVariants} className="text-center mb-12">
-                <h2 className="text-4xl font-bold text-gray-900 mb-4">
-                  Request a Quote
-                </h2>
-                <p className="text-xl text-gray-600">
-                  Tell us about your event and we'll get back to you within 24 hours
-                </p>
-              </motion.div>
-
-              <motion.form
-                variants={itemVariants}
-                onSubmit={handleSubmit}
-                className="bg-white rounded-3xl shadow-xl p-8 md:p-12"
-              >
-                <div className="grid md:grid-cols-2 gap-6 mb-6">
-                  <div>
-                    <label className="block text-gray-700 text-sm font-bold mb-2">
-                      Full Name *
-                    </label>
-                    <motion.input
-                      type="text"
-                      name="name"
-                      value={formData.name}
-                      onChange={handleInputChange}
-                      className="w-full px-4 py-3 rounded-xl border border-gray-300 focus:border-purple-500 focus:ring-2 focus:ring-purple-200 transition-all duration-300"
-                      required
-                      whileFocus={{ scale: 1.02 }}
-                    />
-                  </div>
                   
-                  <div>
-                    <label className="block text-gray-700 text-sm font-bold mb-2">
-                      Email Address *
+                  <motion.div variants={itemVariants}>
+                    <label htmlFor="email" className="block text-sm font-medium text-gray-700 mb-2">
+                      Email Address
                     </label>
-                    <motion.input
+                    <input
                       type="email"
+                      id="email"
                       name="email"
-                      value={formData.email}
-                      onChange={handleInputChange}
-                      className="w-full px-4 py-3 rounded-xl border border-gray-300 focus:border-purple-500 focus:ring-2 focus:ring-purple-200 transition-all duration-300"
+                      className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-purple-500 focus:border-transparent"
                       required
-                      whileFocus={{ scale: 1.02 }}
                     />
-                  </div>
-                </div>
+                  </motion.div>
 
-                <div className="grid md:grid-cols-2 gap-6 mb-6">
-                  <div>
-                    <label className="block text-gray-700 text-sm font-bold mb-2">
+                  <motion.div variants={itemVariants}>
+                    <label htmlFor="phone" className="block text-sm font-medium text-gray-700 mb-2">
                       Phone Number
                     </label>
-                    <motion.input
+                    <input
                       type="tel"
+                      id="phone"
                       name="phone"
-                      value={formData.phone}
-                      onChange={handleInputChange}
-                      className="w-full px-4 py-3 rounded-xl border border-gray-300 focus:border-purple-500 focus:ring-2 focus:ring-purple-200 transition-all duration-300"
-                      whileFocus={{ scale: 1.02 }}
+                      className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-purple-500 focus:border-transparent"
                     />
-                  </div>
-                  
-                  <div>
-                    <label className="block text-gray-700 text-sm font-bold mb-2">
-                      Event Date
+                  </motion.div>
+
+                  <motion.div variants={itemVariants}>
+                    <label htmlFor="eventType" className="block text-sm font-medium text-gray-700 mb-2">
+                      Event Type
                     </label>
-                    <motion.input
-                      type="date"
-                      name="eventDate"
-                      value={formData.eventDate}
-                      onChange={handleInputChange}
-                      className="w-full px-4 py-3 rounded-xl border border-gray-300 focus:border-purple-500 focus:ring-2 focus:ring-purple-200 transition-all duration-300"
-                      whileFocus={{ scale: 1.02 }}
-                    />
-                  </div>
-                </div>
+                    <select
+                      id="eventType"
+                      name="eventType"
+                      className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-purple-500 focus:border-transparent"
+                    >
+                      <option value="">Select Event Type</option>
+                      <option value="wedding">Wedding</option>
+                      <option value="birthday">Birthday Party</option>
+                      <option value="corporate">Corporate Event</option>
+                      <option value="anniversary">Anniversary</option>
+                      <option value="other">Other</option>
+                    </select>
+                  </motion.div>
 
-                <div className="mb-6">
-                  <label className="block text-gray-700 text-sm font-bold mb-2">
-                    Event Type
-                  </label>
-                  <motion.select
-                    name="eventType"
-                    value={formData.eventType}
-                    onChange={handleInputChange}
-                    className="w-full px-4 py-3 rounded-xl border border-gray-300 focus:border-purple-500 focus:ring-2 focus:ring-purple-200 transition-all duration-300"
-                    whileFocus={{ scale: 1.02 }}
+                  <motion.div variants={itemVariants}>
+                    <label htmlFor="message" className="block text-sm font-medium text-gray-700 mb-2">
+                      Tell us about your event
+                    </label>
+                    <textarea
+                      id="message"
+                      name="message"
+                      rows={4}
+                      className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-purple-500 focus:border-transparent"
+                      placeholder="Describe your vision, date, location, and any specific requirements..."
+                      required
+                    ></textarea>
+                  </motion.div>
+
+                  <motion.button
+                    variants={itemVariants}
+                    whileHover={{ scale: 1.02 }}
+                    whileTap={{ scale: 0.98 }}
+                    type="submit"
+                    className="w-full bg-gradient-to-r from-purple-600 to-pink-600 text-white py-4 px-6 rounded-lg font-semibold text-lg shadow-lg hover:shadow-xl transition-all duration-300"
                   >
-                    <option value="">Select event type...</option>
-                    <option value="wedding">Wedding</option>
-                    <option value="corporate">Corporate Event</option>
-                    <option value="birthday">Birthday Party</option>
-                    <option value="baby-shower">Baby Shower</option>
-                    <option value="anniversary">Anniversary</option>
-                    <option value="other">Other</option>
-                  </motion.select>
-                </div>
+                    Send Message
+                  </motion.button>
+                </form>
+              </motion.div>
 
-                <div className="mb-8">
-                  <label className="block text-gray-700 text-sm font-bold mb-2">
-                    Message
-                  </label>
-                  <motion.textarea
-                    name="message"
-                    value={formData.message}
-                    onChange={handleInputChange}
-                    rows={5}
-                    className="w-full px-4 py-3 rounded-xl border border-gray-300 focus:border-purple-500 focus:ring-2 focus:ring-purple-200 transition-all duration-300 resize-none"
-                    placeholder="Tell us about your event vision, guest count, specific needs, or any questions you have..."
-                    whileFocus={{ scale: 1.02 }}
-                  />
-                </div>
+              {/* Contact Information */}
+              <motion.div
+                ref={infoRef}
+                variants={containerVariants}
+                initial="hidden"
+                animate={infoInView ? "visible" : "hidden"}
+                className="space-y-8"
+              >
+                <motion.div variants={itemVariants}>
+                  <h2 className="text-3xl font-bold text-gray-900 mb-6">Get in Touch</h2>
+                  <p className="text-lg text-gray-600 mb-8">
+                    We'd love to hear about your upcoming event and discuss how we can make it extraordinary.
+                  </p>
+                </motion.div>
 
-                <motion.button
-                  type="submit"
-                  className="w-full bg-gradient-to-r from-purple-600 to-pink-600 text-white py-4 px-8 rounded-xl text-lg font-semibold hover:shadow-xl transition-all duration-300"
-                  whileHover={{ scale: 1.02 }}
-                  whileTap={{ scale: 0.98 }}
+                {contactInfo.map((info, index) => (
+                  <motion.div
+                    key={info.title}
+                    variants={itemVariants}
+                    transition={{ delay: index * 0.1 }}
+                    className="flex items-start space-x-4 p-6 bg-white rounded-2xl shadow-lg hover:shadow-xl transition-all duration-300"
+                  >
+                    <div className="flex-shrink-0 w-12 h-12 bg-gradient-to-r from-purple-600 to-pink-600 text-white rounded-lg flex items-center justify-center">
+                      {info.icon}
+                    </div>
+                    <div>
+                      <h3 className="font-semibold text-gray-900 text-lg">{info.title}</h3>
+                      <p className="text-purple-600 font-medium">{info.details}</p>
+                      <p className="text-gray-600 text-sm mt-1">{info.description}</p>
+                    </div>
+                  </motion.div>
+                ))}
+
+                <motion.div
+                  variants={itemVariants}
+                  className="bg-gradient-to-r from-purple-600 to-pink-600 text-white p-6 rounded-2xl"
                 >
-                  Send Message
-                </motion.button>
-              </motion.form>
-            </motion.div>
+                  <h3 className="text-xl font-bold mb-4">Service Area</h3>
+                  <p className="text-lg opacity-90">
+                    We proudly serve {siteConfig.business.serviceArea} and surrounding areas.
+                  </p>
+                </motion.div>
+              </motion.div>
+            </div>
           </div>
         </section>
-
-        {/* Map/Location Section */}
-        <section className="py-16 bg-white">
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <motion.div
-              initial={{ opacity: 0, y: 30 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.8 }}
-              viewport={{ once: true }}
-              className="text-center"
-            >
-              <h2 className="text-4xl font-bold text-gray-900 mb-6">
-                Proudly Serving Langford & Vancouver Island
-              </h2>
-              <p className="text-xl text-gray-600 mb-8">
-                Based in beautiful Langford, BC, we serve clients throughout Vancouver Island
-              </p>
-              <div className="aspect-video bg-gradient-to-br from-purple-200 to-pink-200 rounded-3xl flex items-center justify-center">
-                <div className="text-gray-500 text-lg">Map Placeholder</div>
-              </div>
-            </motion.div>
-          </div>
-        </section>
-      </div>
-    </>
+      </main>
+    </div>
   )
 }
 

@@ -3,201 +3,165 @@ import type { NextPage } from 'next'
 import Head from 'next/head'
 import { motion } from 'framer-motion'
 import { useInView } from 'react-intersection-observer'
-import { useState } from 'react'
+import Navigation from '../components/Navigation'
+import { siteConfig } from '../lib/siteConfig'
 
 const Rentals: NextPage = () => {
-  const [activeCategory, setActiveCategory] = useState('all')
-  const [ref, inView] = useInView({ triggerOnce: true, threshold: 0.1 })
+  const [heroRef, heroInView] = useInView({
+    threshold: 0.1,
+    triggerOnce: true
+  })
 
-  const categories = [
-    { id: 'all', name: 'All Items' },
-    { id: 'furniture', name: 'Furniture' },
-    { id: 'lighting', name: 'Lighting' },
-    { id: 'linens', name: 'Linens' },
-    { id: 'decor', name: 'Decor' }
-  ]
-
-  const rentalItems = [
-    {
-      id: 1,
-      name: 'Elegant Chiavari Chairs',
-      category: 'furniture',
-      price: '$8/day',
-      image: '/api/placeholder/300/200',
-      description: 'Beautiful gold chiavari chairs perfect for weddings and formal events'
-    },
-    {
-      id: 2,
-      name: 'Romantic String Lights',
-      category: 'lighting',
-      price: '$25/day',
-      image: '/api/placeholder/300/200',
-      description: 'Warm LED string lights to create magical ambiance'
-    },
-    {
-      id: 3,
-      name: 'Premium Table Linens',
-      category: 'linens',
-      price: '$15/day',
-      image: '/api/placeholder/300/200',
-      description: 'High-quality table linens in various colors and patterns'
-    },
-    {
-      id: 4,
-      name: 'Vintage Centerpieces',
-      category: 'decor',
-      price: '$20/day',
-      image: '/api/placeholder/300/200',
-      description: 'Handcrafted vintage-style centerpieces for elegant table settings'
-    },
-    {
-      id: 5,
-      name: 'Round Reception Tables',
-      category: 'furniture',
-      price: '$12/day',
-      image: '/api/placeholder/300/200',
-      description: '60" round tables perfect for guest seating'
-    },
-    {
-      id: 6,
-      name: 'Crystal Chandeliers',
-      category: 'lighting',
-      price: '$75/day',
-      image: '/api/placeholder/300/200',
-      description: 'Stunning crystal chandeliers for luxury events'
-    }
-  ]
-
-  const filteredItems = activeCategory === 'all' 
-    ? rentalItems 
-    : rentalItems.filter(item => item.category === activeCategory)
+  const [categoriesRef, categoriesInView] = useInView({
+    threshold: 0.1,
+    triggerOnce: true
+  })
 
   const containerVariants = {
     hidden: { opacity: 0 },
     visible: {
       opacity: 1,
       transition: {
-        staggerChildren: 0.1
+        delayChildren: 0.3,
+        staggerChildren: 0.2
       }
     }
   }
 
   const itemVariants = {
-    hidden: { opacity: 0, y: 20 },
+    hidden: { y: 20, opacity: 0 },
     visible: {
-      opacity: 1,
       y: 0,
-      transition: { duration: 0.6 }
+      opacity: 1,
+      transition: {
+        duration: 0.8,
+        ease: "easeOut"
+      }
     }
   }
 
+  const categories = [
+    {
+      title: "Wedding Decor",
+      description: "Elegant centerpieces, backdrops, and decorative elements for your special day",
+      items: ["Floral Arrangements", "Table Settings", "Backdrop Designs", "Lighting", "Linens"]
+    },
+    {
+      title: "Party Rentals",
+      description: "Everything you need for memorable celebrations and gatherings",
+      items: ["Tables & Chairs", "Tents & Canopies", "Sound Systems", "Dance Floors", "Photo Booths"]
+    },
+    {
+      title: "Corporate Events",
+      description: "Professional setups for business meetings and corporate functions",
+      items: ["Presentation Equipment", "Conference Tables", "Professional Lighting", "Staging", "Branding Elements"]
+    },
+    {
+      title: "Special Occasions",
+      description: "Unique decorations for birthdays, anniversaries, and milestone celebrations",
+      items: ["Themed Decorations", "Balloon Arrangements", "Custom Signage", "Specialty Lighting", "Entertainment"]
+    }
+  ]
+
   return (
-    <>
+    <div className="min-h-screen bg-gradient-to-br from-purple-50 via-pink-50 to-indigo-50">
       <Head>
-        <title>Event Rentals | Tathastu Event Design & Decor</title>
-        <meta name="description" content="Browse our extensive collection of event rentals including furniture, lighting, linens, and decor for your special occasion in Langford, BC." />
+        <title>Rentals - {siteConfig.name}</title>
+        <meta name="description" content="Browse our extensive collection of event rentals and decorations. From weddings to corporate events, we have everything you need." />
+        <link rel="icon" href="/favicon.ico" />
       </Head>
 
-      <div className="min-h-screen bg-gray-50 pt-20">
-        {/* Hero */}
-        <section className="bg-gradient-to-r from-purple-600 to-pink-600 text-white py-16">
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <Navigation />
+
+      <main>
+        {/* Hero Section */}
+        <section ref={heroRef} className="relative py-24 pt-32 overflow-hidden">
+          <div className="absolute inset-0 bg-gradient-to-br from-purple-600/10 via-pink-600/10 to-indigo-600/10"></div>
+          <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
             <motion.div
-              initial={{ opacity: 0, y: 30 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.8 }}
-              className="text-center"
+              variants={containerVariants}
+              initial="hidden"
+              animate={heroInView ? "visible" : "hidden"}
             >
-              <h1 className="text-5xl md:text-6xl font-bold mb-6">Our Rentals</h1>
-              <p className="text-xl max-w-2xl mx-auto">
-                Discover our curated collection of premium event rentals
-              </p>
+              <motion.h1
+                variants={itemVariants}
+                className="text-5xl md:text-6xl font-bold mb-6 gradient-text"
+              >
+                Our Rental Collection
+              </motion.h1>
+              <motion.p
+                variants={itemVariants}
+                className="text-xl md:text-2xl text-gray-700 mb-8 max-w-3xl mx-auto"
+              >
+                Discover our extensive range of premium event rentals and decorations.
+                Perfect for any occasion, any size.
+              </motion.p>
             </motion.div>
           </div>
         </section>
 
-        {/* Categories */}
-        <section className="py-8 bg-white shadow-sm sticky top-20 z-40">
+        {/* Categories Section */}
+        <section ref={categoriesRef} className="py-16">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div className="flex flex-wrap justify-center gap-4">
-              {categories.map((category) => (
-                <motion.button
-                  key={category.id}
-                  onClick={() => setActiveCategory(category.id)}
-                  className={`px-6 py-3 rounded-full font-semibold transition-all duration-300 ${
-                    activeCategory === category.id
-                      ? 'bg-gradient-to-r from-purple-600 to-pink-600 text-white shadow-lg'
-                      : 'bg-gray-100 text-gray-700 hover:bg-gray-200'
-                  }`}
-                  whileHover={{ scale: 1.05 }}
-                  whileTap={{ scale: 0.95 }}
+            <div className="grid md:grid-cols-2 gap-8">
+              {categories.map((category, index) => (
+                <motion.div
+                  key={category.title}
+                  variants={itemVariants}
+                  initial="hidden"
+                  animate={categoriesInView ? "visible" : "hidden"}
+                  transition={{ delay: index * 0.2 }}
+                  className="bg-white rounded-2xl shadow-lg hover:shadow-xl transition-all duration-300 overflow-hidden"
                 >
-                  {category.name}
-                </motion.button>
+                  <div className="p-8">
+                    <h3 className="text-2xl font-bold text-gray-900 mb-4">{category.title}</h3>
+                    <p className="text-gray-600 text-lg mb-6">{category.description}</p>
+                    <div className="space-y-2">
+                      {category.items.map((item, itemIndex) => (
+                        <div key={item} className="flex items-center">
+                          <div className="w-2 h-2 bg-gradient-to-r from-purple-600 to-pink-600 rounded-full mr-3"></div>
+                          <span className="text-gray-700">{item}</span>
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+                  <div className="bg-gradient-to-r from-purple-600 to-pink-600 p-6">
+                    <button className="text-white font-semibold hover:underline">
+                      View Collection →
+                    </button>
+                  </div>
+                </motion.div>
               ))}
             </div>
           </div>
         </section>
 
-        {/* Rental Items Grid */}
-        <section ref={ref} className="py-16">
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <motion.div
-              variants={containerVariants}
-              initial="hidden"
-              animate={inView ? "visible" : "hidden"}
-              className="grid md:grid-cols-2 lg:grid-cols-3 gap-8"
-            >
-              {filteredItems.map((item) => (
-                <motion.div
-                  key={item.id}
-                  variants={itemVariants}
-                  className="bg-white rounded-2xl shadow-lg overflow-hidden hover:shadow-xl transition-all duration-300 transform hover:-translate-y-2"
-                >
-                  <div className="h-48 bg-gradient-to-br from-purple-200 to-pink-200 flex items-center justify-center">
-                    <div className="text-gray-500 text-sm">Image Placeholder</div>
-                  </div>
-                  <div className="p-6">
-                    <div className="flex justify-between items-start mb-3">
-                      <h3 className="text-xl font-bold text-gray-900">{item.name}</h3>
-                      <span className="text-lg font-semibold text-purple-600">{item.price}</span>
-                    </div>
-                    <p className="text-gray-600 mb-4">{item.description}</p>
-                    <motion.button
-                      className="w-full bg-gradient-to-r from-purple-600 to-pink-600 text-white py-3 rounded-full font-semibold hover:shadow-lg transition-all duration-300"
-                      whileHover={{ scale: 1.02 }}
-                      whileTap={{ scale: 0.98 }}
-                    >
-                      Request Quote
-                    </motion.button>
-                  </div>
-                </motion.div>
-              ))}
-            </motion.div>
-          </div>
-        </section>
-
-        {/* CTA */}
+        {/* CTA Section */}
         <section className="py-16 bg-gradient-to-r from-purple-600 to-pink-600 text-white">
-          <div className="max-w-4xl mx-auto text-center px-4 sm:px-6 lg:px-8">
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
             <motion.div
-              initial={{ opacity: 0, y: 30 }}
+              initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.8 }}
-              viewport={{ once: true }}
             >
-              <h2 className="text-4xl font-bold mb-4">Need Something Custom?</h2>
-              <p className="text-xl mb-8">
-                We can source or create custom pieces for your unique event
+              <h2 className="text-4xl md:text-5xl font-bold mb-6">
+                Need Something Specific?
+              </h2>
+              <p className="text-xl mb-8 opacity-90">
+                Can't find what you're looking for? Let's create a custom solution for your event.
               </p>
-              <button className="bg-white text-purple-600 px-8 py-4 rounded-full font-semibold hover:bg-gray-100 transition-colors">
-                Contact Us Today
-              </button>
+              <motion.button
+                whileHover={{ scale: 1.05 }}
+                whileTap={{ scale: 0.95 }}
+                className="bg-white text-purple-600 px-8 py-4 rounded-full font-semibold text-lg shadow-lg hover:shadow-xl transition-all duration-300"
+              >
+                Request Custom Quote
+              </motion.button>
             </motion.div>
           </div>
         </section>
-      </div>
-    </>
+      </main>
+    </div>
   )
 }
 

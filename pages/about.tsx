@@ -1,291 +1,256 @@
-
 import type { NextPage } from 'next'
 import Head from 'next/head'
 import { motion } from 'framer-motion'
 import { useInView } from 'react-intersection-observer'
 import { HeartIcon, StarIcon, UsersIcon, SparklesIcon } from '@heroicons/react/24/solid'
+import Navigation from '../components/Navigation'
+import { siteConfig } from '../lib/siteConfig'
 
 const About: NextPage = () => {
-  const [heroRef, heroInView] = useInView({ triggerOnce: true, threshold: 0.1 })
-  const [storyRef, storyInView] = useInView({ triggerOnce: true, threshold: 0.1 })
-  const [valuesRef, valuesInView] = useInView({ triggerOnce: true, threshold: 0.1 })
+  const [heroRef, heroInView] = useInView({
+    threshold: 0.1,
+    triggerOnce: true
+  })
+
+  const [storyRef, storyInView] = useInView({
+    threshold: 0.1,
+    triggerOnce: true
+  })
+
+  const [valuesRef, valuesInView] = useInView({
+    threshold: 0.1,
+    triggerOnce: true
+  })
 
   const containerVariants = {
     hidden: { opacity: 0 },
     visible: {
       opacity: 1,
       transition: {
-        staggerChildren: 0.2,
-        delayChildren: 0.1
+        delayChildren: 0.3,
+        staggerChildren: 0.2
       }
     }
   }
 
   const itemVariants = {
-    hidden: { opacity: 0, y: 30 },
+    hidden: { y: 20, opacity: 0 },
     visible: {
-      opacity: 1,
       y: 0,
-      transition: { duration: 0.8, ease: "easeOut" }
+      opacity: 1,
+      transition: {
+        duration: 0.8,
+        ease: "easeOut"
+      }
     }
   }
 
+  const values = [
+    {
+      icon: <HeartIcon className="h-8 w-8" />,
+      title: "Passion for Perfection",
+      description: "Every detail matters to us. We pour our heart into creating magical moments that last a lifetime."
+    },
+    {
+      icon: <StarIcon className="h-8 w-8" />,
+      title: "Quality First",
+      description: "We source only the finest materials and decorations to ensure your event looks absolutely stunning."
+    },
+    {
+      icon: <UsersIcon className="h-8 w-8" />,
+      title: "Client-Centered",
+      description: "Your vision is our mission. We listen, understand, and deliver exactly what you've dreamed of."
+    },
+    {
+      icon: <SparklesIcon className="h-8 w-8" />,
+      title: "Creative Excellence",
+      description: "Innovation meets tradition. We bring fresh ideas while honoring timeless elegance."
+    }
+  ]
+
   return (
-    <>
+    <div className="min-h-screen bg-gradient-to-br from-purple-50 via-pink-50 to-indigo-50">
       <Head>
-        <title>About Us | Tathastu Event Design & Decor</title>
-        <meta name="description" content="Learn about Tathastu Event Design & Decor, your trusted event rental partner in Langford, BC. Discover our story, values, and commitment to excellence." />
+        <title>About Us - {siteConfig.name}</title>
+        <meta name="description" content="Learn about Tathastu Event Design & Decor and our passion for creating unforgettable events in Langford, BC." />
+        <link rel="icon" href="/favicon.ico" />
       </Head>
 
-      <div className="min-h-screen bg-white pt-20">
+      <Navigation />
+
+      <main>
         {/* Hero Section */}
-        <section ref={heroRef} className="py-16 bg-gradient-to-br from-purple-50 to-pink-50">
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <section ref={heroRef} className="relative py-24 pt-32 overflow-hidden">
+          <div className="absolute inset-0 bg-gradient-to-br from-purple-600/10 via-pink-600/10 to-indigo-600/10"></div>
+          <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
             <motion.div
               variants={containerVariants}
               initial="hidden"
               animate={heroInView ? "visible" : "hidden"}
-              className="text-center"
             >
               <motion.h1
                 variants={itemVariants}
-                className="text-5xl md:text-6xl font-bold text-gray-900 mb-6"
+                className="text-5xl md:text-6xl font-bold mb-6 gradient-text"
               >
                 Our Story
               </motion.h1>
               <motion.p
                 variants={itemVariants}
-                className="text-xl text-gray-600 max-w-3xl mx-auto leading-relaxed"
+                className="text-xl md:text-2xl text-gray-700 mb-8 max-w-3xl mx-auto"
               >
-                Tathastu - meaning "so be it" in Sanskrit - represents our commitment to making your event dreams a reality. Based in beautiful Langford, BC, we bring passion, creativity, and excellence to every celebration.
+                Crafting beautiful moments and unforgettable experiences
+                in Langford and throughout Vancouver Island.
               </motion.p>
             </motion.div>
           </div>
         </section>
 
         {/* Story Section */}
-        <section ref={storyRef} className="py-20">
+        <section ref={storyRef} className="py-16 bg-white">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <motion.div
-              variants={containerVariants}
-              initial="hidden"
-              animate={storyInView ? "visible" : "hidden"}
-              className="grid lg:grid-cols-2 gap-16 items-center"
-            >
-              <motion.div variants={itemVariants}>
-                <h2 className="text-4xl font-bold text-gray-900 mb-6">
-                  Crafting Memories Since Day One
-                </h2>
-                <div className="space-y-6 text-lg text-gray-600">
-                  <p>
-                    Founded with a vision to transform ordinary spaces into extraordinary experiences, Tathastu Event Design & Decor has been serving the Vancouver Island community with dedication and artistry.
-                  </p>
-                  <p>
-                    Our journey began with a simple belief: every celebration deserves to be special. From intimate gatherings to grand galas, we approach each event as a unique canvas for creating unforgettable memories.
-                  </p>
-                  <p>
-                    Located in the heart of Langford, we're proud to be part of this vibrant community, helping neighbors and friends celebrate life's most precious moments.
-                  </p>
-                </div>
+            <div className="grid md:grid-cols-2 gap-12 items-center">
+              <motion.div
+                variants={containerVariants}
+                initial="hidden"
+                animate={storyInView ? "visible" : "hidden"}
+              >
+                <motion.h2
+                  variants={itemVariants}
+                  className="text-4xl font-bold text-gray-900 mb-6"
+                >
+                  Welcome to Tathastu Event Design & Decor
+                </motion.h2>
+                <motion.p
+                  variants={itemVariants}
+                  className="text-lg text-gray-600 mb-6"
+                >
+                  Founded with a vision to transform ordinary spaces into extraordinary experiences, 
+                  Tathastu Event Design & Decor has been serving the beautiful communities of Langford, 
+                  Victoria, and Vancouver Island with passion and dedication.
+                </motion.p>
+                <motion.p
+                  variants={itemVariants}
+                  className="text-lg text-gray-600 mb-6"
+                >
+                  Our name "Tathastu" comes from Sanskrit, meaning "so be it" or "may it be so" – 
+                  reflecting our commitment to making your event dreams come true. We believe that 
+                  every celebration deserves to be special, and we're here to make that happen.
+                </motion.p>
+                <motion.p
+                  variants={itemVariants}
+                  className="text-lg text-gray-600"
+                >
+                  From intimate gatherings to grand celebrations, we bring creativity, quality, 
+                  and exceptional service to every event we touch.
+                </motion.p>
               </motion.div>
-              
               <motion.div
                 variants={itemVariants}
+                initial="hidden"
+                animate={storyInView ? "visible" : "hidden"}
                 className="relative"
               >
-                <div className="aspect-square bg-gradient-to-br from-purple-200 to-pink-200 rounded-3xl flex items-center justify-center">
-                  <div className="text-gray-500 text-lg">Company Photo Placeholder</div>
+                <div className="aspect-square bg-gradient-to-br from-purple-200 to-pink-200 rounded-2xl flex items-center justify-center">
+                  <SparklesIcon className="h-24 w-24 text-purple-600" />
                 </div>
-                <motion.div
-                  className="absolute -top-4 -right-4 w-20 h-20 bg-gradient-to-r from-purple-500 to-pink-500 rounded-full flex items-center justify-center"
-                  animate={{
-                    rotate: [0, 360],
-                    scale: [1, 1.1, 1]
-                  }}
-                  transition={{
-                    duration: 6,
-                    repeat: Infinity,
-                    ease: "linear"
-                  }}
-                >
-                  <SparklesIcon className="w-10 h-10 text-white" />
-                </motion.div>
               </motion.div>
-            </motion.div>
+            </div>
           </div>
         </section>
 
         {/* Values Section */}
-        <section ref={valuesRef} className="py-20 bg-gray-50">
+        <section ref={valuesRef} className="py-16 bg-gradient-to-r from-purple-100 to-pink-100">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <motion.div
               variants={containerVariants}
               initial="hidden"
               animate={valuesInView ? "visible" : "hidden"}
+              className="text-center mb-16"
             >
-              <motion.div variants={itemVariants} className="text-center mb-16">
-                <h2 className="text-4xl md:text-5xl font-bold text-gray-900 mb-6">
-                  Our Values
-                </h2>
-                <p className="text-xl text-gray-600 max-w-2xl mx-auto">
-                  The principles that guide everything we do
-                </p>
-              </motion.div>
-
-              <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
-                <motion.div
-                  variants={itemVariants}
-                  className="text-center group"
-                >
-                  <motion.div
-                    className="w-20 h-20 bg-gradient-to-r from-purple-500 to-pink-500 rounded-2xl flex items-center justify-center mx-auto mb-6 group-hover:scale-110 transition-transform duration-300"
-                  >
-                    <HeartIcon className="w-10 h-10 text-white" />
-                  </motion.div>
-                  <h3 className="text-2xl font-bold text-gray-900 mb-4">Passion</h3>
-                  <p className="text-gray-600">
-                    We pour our heart into every project, treating each event as if it were our own celebration.
-                  </p>
-                </motion.div>
-
-                <motion.div
-                  variants={itemVariants}
-                  className="text-center group"
-                >
-                  <motion.div
-                    className="w-20 h-20 bg-gradient-to-r from-indigo-500 to-purple-500 rounded-2xl flex items-center justify-center mx-auto mb-6 group-hover:scale-110 transition-transform duration-300"
-                  >
-                    <StarIcon className="w-10 h-10 text-white" />
-                  </motion.div>
-                  <h3 className="text-2xl font-bold text-gray-900 mb-4">Excellence</h3>
-                  <p className="text-gray-600">
-                    We maintain the highest standards in everything from our inventory to our service delivery.
-                  </p>
-                </motion.div>
-
-                <motion.div
-                  variants={itemVariants}
-                  className="text-center group"
-                >
-                  <motion.div
-                    className="w-20 h-20 bg-gradient-to-r from-pink-500 to-red-500 rounded-2xl flex items-center justify-center mx-auto mb-6 group-hover:scale-110 transition-transform duration-300"
-                  >
-                    <UsersIcon className="w-10 h-10 text-white" />
-                  </motion.div>
-                  <h3 className="text-2xl font-bold text-gray-900 mb-4">Community</h3>
-                  <p className="text-gray-600">
-                    Proudly serving Langford and Vancouver Island, we're committed to our local community.
-                  </p>
-                </motion.div>
-
-                <motion.div
-                  variants={itemVariants}
-                  className="text-center group"
-                >
-                  <motion.div
-                    className="w-20 h-20 bg-gradient-to-r from-green-500 to-teal-500 rounded-2xl flex items-center justify-center mx-auto mb-6 group-hover:scale-110 transition-transform duration-300"
-                  >
-                    <SparklesIcon className="w-10 h-10 text-white" />
-                  </motion.div>
-                  <h3 className="text-2xl font-bold text-gray-900 mb-4">Creativity</h3>
-                  <p className="text-gray-600">
-                    Every event is unique, and we love bringing fresh, innovative ideas to life.
-                  </p>
-                </motion.div>
-              </div>
+              <motion.h2
+                variants={itemVariants}
+                className="text-4xl md:text-5xl font-bold text-gray-900 mb-4"
+              >
+                Our Values
+              </motion.h2>
+              <motion.p
+                variants={itemVariants}
+                className="text-xl text-gray-600 max-w-2xl mx-auto"
+              >
+                The principles that guide everything we do
+              </motion.p>
             </motion.div>
+
+            <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
+              {values.map((value, index) => (
+                <motion.div
+                  key={value.title}
+                  variants={itemVariants}
+                  initial="hidden"
+                  animate={valuesInView ? "visible" : "hidden"}
+                  transition={{ delay: index * 0.2 }}
+                  className="text-center p-6 bg-white rounded-2xl shadow-lg hover:shadow-xl transition-all duration-300"
+                >
+                  <div className="inline-flex items-center justify-center w-16 h-16 bg-gradient-to-r from-purple-600 to-pink-600 text-white rounded-full mb-6">
+                    {value.icon}
+                  </div>
+                  <h3 className="text-xl font-bold text-gray-900 mb-4">{value.title}</h3>
+                  <p className="text-gray-600">{value.description}</p>
+                </motion.div>
+              ))}
+            </div>
           </div>
         </section>
 
-        {/* Statistics */}
-        <section className="py-20 bg-gradient-to-r from-purple-600 to-pink-600 text-white">
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        {/* Service Area Section */}
+        <section className="py-16 bg-white">
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
             <motion.div
-              initial={{ opacity: 0, y: 30 }}
+              initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.8 }}
-              viewport={{ once: true }}
-              className="grid md:grid-cols-4 gap-8 text-center"
             >
-              <div>
-                <motion.div
-                  className="text-4xl md:text-5xl font-bold mb-2"
-                  initial={{ scale: 0 }}
-                  whileInView={{ scale: 1 }}
-                  transition={{ duration: 1, delay: 0.2 }}
-                  viewport={{ once: true }}
-                >
-                  500+
-                </motion.div>
-                <p className="text-lg opacity-90">Events Completed</p>
-              </div>
-              <div>
-                <motion.div
-                  className="text-4xl md:text-5xl font-bold mb-2"
-                  initial={{ scale: 0 }}
-                  whileInView={{ scale: 1 }}
-                  transition={{ duration: 1, delay: 0.4 }}
-                  viewport={{ once: true }}
-                >
-                  5+
-                </motion.div>
-                <p className="text-lg opacity-90">Years Experience</p>
-              </div>
-              <div>
-                <motion.div
-                  className="text-4xl md:text-5xl font-bold mb-2"
-                  initial={{ scale: 0 }}
-                  whileInView={{ scale: 1 }}
-                  transition={{ duration: 1, delay: 0.6 }}
-                  viewport={{ once: true }}
-                >
-                  1000+
-                </motion.div>
-                <p className="text-lg opacity-90">Happy Clients</p>
-              </div>
-              <div>
-                <motion.div
-                  className="text-4xl md:text-5xl font-bold mb-2"
-                  initial={{ scale: 0 }}
-                  whileInView={{ scale: 1 }}
-                  transition={{ duration: 1, delay: 0.8 }}
-                  viewport={{ once: true }}
-                >
-                  100%
-                </motion.div>
-                <p className="text-lg opacity-90">Satisfaction Rate</p>
+              <h2 className="text-4xl font-bold text-gray-900 mb-6">
+                Serving Vancouver Island
+              </h2>
+              <p className="text-xl text-gray-600 mb-8 max-w-3xl mx-auto">
+                Based in Langford, BC, we proudly serve the entire Vancouver Island region, 
+                bringing our expertise and beautiful decorations to communities throughout 
+                {siteConfig.business.serviceArea}.
+              </p>
+              <div className="bg-gradient-to-r from-purple-600 to-pink-600 text-white px-8 py-4 rounded-full inline-block">
+                <span className="font-semibold">Service Area: {siteConfig.business.serviceArea}</span>
               </div>
             </motion.div>
           </div>
         </section>
 
         {/* CTA Section */}
-        <section className="py-16 bg-white">
-          <div className="max-w-4xl mx-auto text-center px-4 sm:px-6 lg:px-8">
+        <section className="py-16 bg-gradient-to-r from-purple-600 to-pink-600 text-white">
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
             <motion.div
-              initial={{ opacity: 0, y: 30 }}
+              initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.8 }}
-              viewport={{ once: true }}
             >
-              <h2 className="text-4xl font-bold text-gray-900 mb-6">
-                Ready to Work Together?
+              <h2 className="text-4xl md:text-5xl font-bold mb-6">
+                Let's Create Magic Together
               </h2>
-              <p className="text-xl text-gray-600 mb-8">
-                Let's create something beautiful for your next event
+              <p className="text-xl mb-8 opacity-90">
+                Ready to start planning your dream event? We'd love to hear from you.
               </p>
               <motion.button
-                className="bg-gradient-to-r from-purple-600 to-pink-600 text-white px-10 py-4 rounded-full text-lg font-semibold hover:shadow-xl transition-all duration-300"
                 whileHover={{ scale: 1.05 }}
                 whileTap={{ scale: 0.95 }}
+                className="bg-white text-purple-600 px-8 py-4 rounded-full font-semibold text-lg shadow-lg hover:shadow-xl transition-all duration-300"
               >
-                Get Started Today
+                Get in Touch
               </motion.button>
             </motion.div>
           </div>
         </section>
-      </div>
-    </>
+      </main>
+    </div>
   )
 }
 
